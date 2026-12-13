@@ -2,7 +2,8 @@
 import '../styles/global.css';
 import { profile, nav, projects, experience } from '../data/site.js';
 
-const { title = 'Bhuman Wadekar · AI Engineer', description = 'Bhuman Wadekar, AI Engineer at Mercedes-Benz India. Agentic AI, generative AI, enterprise automation and machine learning.', section = '', bg = 'network' } = Astro.props;
+const { title = 'Bhuman Wadekar · AI Engineer', description = 'Bhuman Wadekar, AI Engineer at Mercedes-Benz India. Agentic AI, generative AI, enterprise automation and machine learning.', section = '', bg = 'network', photo = '', watermark = '' } = Astro.props;
+const photoUrl = photo ? `https://images.unsplash.com/${photo}?w=2200&q=72&auto=format&fit=crop` : '';
 const pageTitle = title === 'Bhuman Wadekar · AI Engineer' ? title : `${title} · Bhuman Wadekar`;
 
 const paletteItems = [
@@ -36,7 +37,9 @@ const paletteItems = [
   </script>
 </head>
 <body>
+  {photoUrl && <div class="bgphoto" aria-hidden="true" style={`background-image:url(${photoUrl})`}></div>}
   <div class={`bgfx bg-${bg}`} aria-hidden="true">{bg === 'network' && <canvas id="net"></canvas>}</div>
+  {watermark && <img class="watermark" src={watermark} alt="" aria-hidden="true" />}
   <header class="site-header">
     <div class="wrap">
       <a href="/" class="brand" aria-label="Home">BW<span>.</span></a>
@@ -73,7 +76,7 @@ const paletteItems = [
         <a class="ulink" href={profile.resume} download>Résumé ↓</a>
         <a class="ulink" href="/lab/">Learning Lab</a>
       </div>
-      <div class="mono muted" style="width:100%;font-size:11px">© 2026 Bhuman Wadekar · {profile.motto} · Built with Astro, hosted on GitHub Pages</div>
+      <div class="mono muted" style="width:100%;font-size:11px">© 2026 Bhuman Wadekar · {profile.motto} · Built with Astro, hosted on GitHub Pages · Background photos from Unsplash</div>
     </div>
   </footer>
 

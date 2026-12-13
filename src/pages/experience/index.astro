@@ -3,12 +3,14 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import { experience } from '../../data/site.js';
 ---
-<Base title="Experience" section="Experience" bg="cars">
+<Base title="Experience" section="Experience" bg="cars" photo="/img/glc-launch.jpg" photo="photo-1618373444305-3a77b7719a59">
   <PageHead label="Experience" title="Where I've worked." lead="From assembly lines and laser cutters to data pipelines and AI agents. Each role has its own page." />
   <section class="wrap section" style="padding-top:48px">
     <div class="grid g2">
       {experience.map((e, i) => (
-        <a href={`/experience/${e.slug}/`} class="card lift reveal" data-delay={i * 70} style="display:block;padding:28px">
+        <a href={`/experience/${e.slug}/`} class="card lift reveal exp-card" data-delay={i * 70} style="display:block">
+          <div class="cover"><img src={e.cover} alt={`${e.company}`} loading="lazy" style={e.slug === 'mercedes-benz-internship' ? 'object-position:center 30%' : e.slug === 'mercedes-benz' ? 'object-position:center 70%' : ''} /></div>
+          <div style="padding:28px">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
             <div class="mono muted" style="font-size:12px">{e.when.toUpperCase()} · {e.where.toUpperCase()}</div>
             {e.logo ? <img src={e.logo} alt="" width="36" height="36" style="width:36px;height:36px;object-fit:contain" /> : <span class="wordmark">{e.company.split(' ')[0]}</span>}
@@ -17,6 +19,7 @@ import { experience } from '../../data/site.js';
           <div class="muted">{e.role}</div>
           <p style="margin-top:16px;font-size:15px">{e.summary}</p>
           <div class="accent" style="margin-top:20px;font-size:14px">Read more →</div>
+          </div>
         </a>
       ))}
     </div>

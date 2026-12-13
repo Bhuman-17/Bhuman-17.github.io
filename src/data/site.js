@@ -89,7 +89,7 @@ export const toolGroups = [
 
 export const experience = [
   {
-    slug: 'mercedes-benz',
+    slug: 'mercedes-benz', cover: '/img/glc-plant.jpg',
     company: 'Mercedes-Benz India',
     role: 'Graduate Engineer Trainee, AI & Automation',
     when: 'Feb 2026 - Present',
@@ -99,7 +99,7 @@ export const experience = [
     summary: 'Bringing AI agents, intelligent automation and ML forecasting into the daily work of seven departments.',
   },
   {
-    slug: 'eclerx',
+    slug: 'eclerx', cover: '/img/eclerx-office.jpg',
     company: 'eClerx Services',
     role: 'Analyst, Data Analytics',
     when: 'Jan 2025 - Feb 2026',
@@ -109,7 +109,7 @@ export const experience = [
     summary: 'Turning large, messy product datasets into reliable, analysis-ready data and reports.',
   },
   {
-    slug: 'implenia',
+    slug: 'implenia', cover: '/img/implenia-parts.jpg',
     company: 'Implenia India',
     role: 'Project Intern',
     when: 'Sep 2023 - May 2024',
@@ -119,7 +119,7 @@ export const experience = [
     summary: 'Power BI dashboards for laser-cutting efficiency that led to a published research paper.',
   },
   {
-    slug: 'mercedes-benz-internship',
+    slug: 'mercedes-benz-internship', cover: '/img/mercedes-sclass.jpg',
     company: 'Mercedes-Benz India',
     role: 'Intern, Assembly',
     when: 'Feb 2023 - May 2023',

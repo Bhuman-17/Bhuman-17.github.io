@@ -268,7 +268,7 @@ export const credentials = [
   { title: 'Skill of the Year 2025 on Generative AI', org: 'Technical University of Munich × eClerx', year: '2025', detail: 'Certificate No. 25.EE1161-251583', image: '/img/cert-tum-genai.jpg' },
   { title: 'Machine Learning with Python', org: 'IBM', year: '2025', detail: 'Credential ID ML0101EN', image: '/img/cert-ibm-ml.jpg' },
   { title: 'Python for Data Science', org: 'IBM', year: '2025', detail: 'Credential ID PY0101EN', image: '/img/cert-ibm-python.jpg' },
-  { title: 'Data Analysis with Python', org: 'IBM', year: '2025', detail: 'Credential ID DA0101EN' },
+  { title: 'Data Analysis with Python', org: 'IBM', year: '2025', detail: 'Credential ID DA0101EN', image: '/img/cert-ibm-data-analysis.jpg' },
 ];
 
 export const awards = [

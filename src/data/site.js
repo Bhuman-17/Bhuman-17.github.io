@@ -193,7 +193,7 @@ export const projects = [
     desc: 'Answers questions on Indian stocks, mutual funds and uploaded financial reports, with a clickable source for every figure.',
     stack: ['LangGraph', 'FastAPI', 'pgvector', 'Langfuse', 'React'],
     spec: { Agents: '13 · Investment Board of 12 + Critic', Eval: '16 / 19 SLOs met', Status: 'Live' },
-    image: '/video/findoc-poster.jpg', preview: '/video/findoc-preview.mp4', video: '/video/findoc-demo.mp4', poster: '/video/findoc-poster.jpg',
+    image: '/video/findoc-poster.jpg', preview: '/video/findoc-preview.mp4', video: 'https://cdn.jsdelivr.net/gh/Bhuman-17/Bhuman-17.github.io@main/media/findoc-demo.mp4', poster: '/video/findoc-poster.jpg',
     links: { case: '/projects/findoc/', live: 'https://findoc-sooty.vercel.app', code: 'https://github.com/Bhuman-17/findoc' },
   },
   {
@@ -202,7 +202,7 @@ export const projects = [
     desc: 'One message in, a checked plan on your calendar out. Re-plans when life changes.',
     stack: ['LangGraph', 'CrewAI', 'FastAPI', 'React', 'Auth0'],
     spec: { Agents: '12+ · Safety Gate to Planner to Critic', Eval: '113-prompt safety red-team passed', Status: 'Live' },
-    image: '/video/aim-poster.jpg', preview: '/video/aim-preview.mp4', video: '/video/aim-demo.mp4', poster: '/video/aim-poster.jpg',
+    image: '/video/aim-poster.jpg', preview: '/video/aim-preview.mp4', video: 'https://cdn.jsdelivr.net/gh/Bhuman-17/Bhuman-17.github.io@main/media/aim-demo.mp4', poster: '/video/aim-poster.jpg',
     links: { case: '/projects/aim/', live: 'https://aim-six-psi.vercel.app', code: 'https://github.com/Bhuman-17/aim' },
   },
   {

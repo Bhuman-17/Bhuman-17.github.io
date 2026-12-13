@@ -89,7 +89,7 @@ export const toolGroups = [
 
 export const experience = [
   {
-    slug: 'mercedes-benz', cover: '/img/glc-plant.jpg',
+    slug: 'mercedes-benz', cover: '/img/cover-mercedes.jpg',
     company: 'Mercedes-Benz India',
     role: 'Graduate Engineer Trainee, AI & Automation',
     when: 'Feb 2026 - Present',
@@ -99,7 +99,7 @@ export const experience = [
     summary: 'Bringing AI agents, intelligent automation and ML forecasting into the daily work of seven departments.',
   },
   {
-    slug: 'eclerx', cover: '/img/eclerx-office.jpg',
+    slug: 'eclerx', cover: '/img/cover-eclerx.jpg',
     company: 'eClerx Services',
     role: 'Analyst, Data Analytics',
     when: 'Jan 2025 - Feb 2026',
@@ -109,17 +109,17 @@ export const experience = [
     summary: 'Turning large, messy product datasets into reliable, analysis-ready data and reports.',
   },
   {
-    slug: 'implenia', cover: '/img/implenia-parts.jpg',
+    slug: 'implenia', cover: '/img/cover-implenia.jpg',
     company: 'Implenia India',
     role: 'Project Intern',
     when: 'Sep 2023 - May 2024',
     whenShort: '2023 - 2024',
     where: 'Chakan · On-site',
     logo: null,
-    summary: 'Power BI dashboards for laser-cutting efficiency that led to a published research paper.',
+    summary: 'Operations analytics for laser-cutting efficiency that led to a published research paper.',
   },
   {
-    slug: 'mercedes-benz-internship', cover: '/img/mercedes-sclass.jpg',
+    slug: 'mercedes-benz-internship', cover: '/img/cover-internship.jpg',
     company: 'Mercedes-Benz India',
     role: 'Intern, Assembly',
     when: 'Feb 2023 - May 2023',

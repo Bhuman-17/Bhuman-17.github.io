@@ -4,9 +4,9 @@ import ProjectCard from '../components/ProjectCard.astro';
 import ToolStack from '../components/ToolStack.astro';
 import { profile, stats, projects, experience } from '../data/site.js';
 const featured = projects.filter((p) => p.featured);
-const enterprise = projects.find((p) => p.slug === 'mb-enterprise');
+const seconds = projects.filter((p) => p.second);
 ---
-<Base section="Home">
+<Base section="Home" bg="network">
   <section class="wrap hero">
     <div class="hero-text">
       <div class="status reveal"><span class="dot"></span>{profile.status}</div>
@@ -19,24 +19,8 @@ const enterprise = projects.find((p) => p.slug === 'mb-enterprise');
       </div>
     </div>
     <figure class="portrait reveal" data-delay="200">
-      <img src="/img/portrait.jpg" alt="Portrait of Bhuman Wadekar" width="630" height="660" />
+      <img src="/img/portrait.jpg" alt="Portrait of Bhuman Wadekar" width="1124" height="1339" />
     </figure>
-  </section>
-
-  <section class="wrap reveal" style="margin-top:8px">
-    <div class="card trace">
-      <div class="mono muted" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px">
-        <span>findoc / investment-board · agent trace</span><span>research p95 10.8 s · 16/19 SLOs met</span>
-      </div>
-      <div class="flow" style="margin-top:16px">
-        <span class="node" style="cursor:default">question</span><div class="wire"></div>
-        <span class="node" style="cursor:default">router</span><div class="wire"></div>
-        <span class="node" style="cursor:default">6 research agents</span><div class="wire"></div>
-        <span class="node" style="cursor:default">risk + policy</span><div class="wire"></div>
-        <span class="node" style="cursor:default;border-color:var(--accent);color:var(--accent)">critic ✓</span><div class="wire"></div>
-        <span class="node end" style="cursor:default">cited memo</span>
-      </div>
-    </div>
   </section>
 
   <section class="wrap" style="margin-top:40px">
@@ -50,24 +34,8 @@ const enterprise = projects.find((p) => p.slug === 'mb-enterprise');
     <div class="grid g2">
       {featured.map((p) => <ProjectCard p={p} />)}
     </div>
-    <div class="grid g2" style="margin-top:24px">
-      <a href="/projects/enterprise/" class="card lift reveal" style="padding:24px;display:block">
-        <div class="label" style="font-size:11px">Enterprise · Mercedes-Benz India</div>
-        <h3 style="font-size:20px;margin:10px 0 6px">AI agents &amp; automation</h3>
-        <p class="muted" style="font-size:14px;line-height:1.55;margin-bottom:20px">{enterprise.desc}</p>
-        <div class="flow mono" style="font-size:11px;gap:6px">
-          <span class="node" style="padding:6px 8px;min-height:0;font-size:11px">Invoice in</span><div class="wire"></div>
-          <span class="node" style="padding:6px 8px;min-height:0;font-size:11px">AI extraction</span><div class="wire"></div>
-          <span class="node" style="padding:6px 8px;min-height:0;font-size:11px">Master checks</span><div class="wire"></div>
-          <span class="node" style="padding:6px 8px;min-height:0;font-size:11px;border-color:var(--accent);color:var(--accent)">Smart routing</span>
-        </div>
-      </a>
-      <a href="/projects/ml/" class="card lift reveal" style="padding:24px;display:block" data-delay="80">
-        <div class="label" style="font-size:11px">Machine learning · Analytics</div>
-        <h3 style="font-size:20px;margin:10px 0 6px">Models &amp; dashboards</h3>
-        <p class="muted" style="font-size:14px;line-height:1.55;margin-bottom:16px">Shipment Delay Predictor, Honda Engine Recommender, YOLOv11 detection, SAP KPI automation and Power BI dashboards.</p>
-        <div class="chips"><span class="chip">scikit-learn</span><span class="chip">Streamlit</span><span class="chip">Flask</span><span class="chip">Power BI</span></div>
-      </a>
+    <div class="grid" style="margin-top:24px;gap:24px">
+      {seconds.map((p) => <ProjectCard p={p} horizontal />)}
     </div>
   </section>
 
@@ -92,10 +60,10 @@ const enterprise = projects.find((p) => p.slug === 'mb-enterprise');
   <section class="wrap section">
     <div class="section-head"><div class="label">04 / Beyond engineering</div><a class="ulink" href="/about/#beyond">More about me →</a></div>
     <div class="grid g4">
-      <figure class="reveal"><div class="photo" style="aspect-ratio:4/5"><img src="/img/football-action.jpg" alt="Bhuman playing football" loading="lazy" /></div><figcaption>Football · on the ball</figcaption></figure>
-      <figure class="reveal" data-delay="80"><div class="photo" style="aspect-ratio:4/5"><img src="/img/football-ssfl-winners.jpg" alt="Bhuman with the SSFL Cup 2026 winners trophy" loading="lazy" /></div><figcaption>SSFL Cup 2026 · winners</figcaption></figure>
-      <figure class="reveal" data-delay="160"><div class="photo" style="aspect-ratio:4/5"><img src="/img/cricket-team.jpg" alt="Cricket team photo" loading="lazy" /></div><figcaption>Cricket · with the team</figcaption></figure>
-      <figure class="reveal" data-delay="240"><div class="photo" style="aspect-ratio:4/5"><img src="/img/badminton-smash.jpg" alt="Bhuman playing a badminton smash" loading="lazy" /></div><figcaption>Badminton · jump smash</figcaption></figure>
+      <figure class="reveal"><div class="photo" style="aspect-ratio:4/5"><img src="/img/football-action.jpg" alt="Bhuman playing football" loading="lazy" /></div></figure>
+      <figure class="reveal" data-delay="80"><div class="photo" style="aspect-ratio:4/5"><img src="/img/football-ssfl-winners.jpg" alt="Bhuman with the SSFL Cup 2026 winners trophy" loading="lazy" /></div></figure>
+      <figure class="reveal" data-delay="160"><div class="photo" style="aspect-ratio:4/5"><img src="/img/cricket-team.jpg" alt="Cricket team photo" loading="lazy" /></div></figure>
+      <figure class="reveal" data-delay="240"><div class="photo" style="aspect-ratio:4/5"><img src="/img/badminton-smash.jpg" alt="Bhuman playing a badminton smash" loading="lazy" /></div></figure>
     </div>
     <p class="muted" style="margin-top:20px;font-size:15px">Off screen I play football, cricket and badminton. Team sport taught me most of what I know about working in cross-functional teams.</p>
   </section>
@@ -110,7 +78,7 @@ const enterprise = projects.find((p) => p.slug === 'mb-enterprise');
   .intro { font-size: 16px; line-height: 1.65; margin-top: 18px; max-width: 580px; }
   .intro strong { color: var(--ink); font-weight: 600; }
   .portrait { flex: 1 1 280px; max-width: 330px; border-radius: 6px; overflow: hidden; }
-  .portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(1); transition: transform .8s var(--ease); }
+  .portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; transition: transform .8s var(--ease); }
   .portrait:hover img { transform: scale(1.03); }
   .trace { padding: 20px 24px; }
   .trace .node { font-size: 12px; padding: 7px 10px; min-height: 0; }

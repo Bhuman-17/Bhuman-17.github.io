@@ -1,14 +1,29 @@
 ---
-const { p } = Astro.props;
+const { p, horizontal = false } = Astro.props;
 ---
-<article class="card lift reveal" data-cat={p.cat} data-text={`${p.name} ${p.tagline} ${p.desc} ${p.stack.join(' ')}`.toLowerCase()}>
-  {p.image && (
-    <a href={p.links.case} class="media" aria-label={`${p.name} case study`}><img src={p.image} alt={`${p.name} screenshot`} loading="lazy" /></a>
-  )}
+<article class={`card lift reveal ${horizontal ? 'hcard' : ''}`} data-cat={p.cat} data-text={`${p.name} ${p.tagline} ${p.desc} ${p.stack.join(' ')}`.toLowerCase()}>
+  {p.preview ? (
+    <a href={p.links.case} class="media" aria-label={`${p.name} case study`}>
+      <video src={p.preview} poster={p.poster} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    </a>
+  ) : p.image ? (
+    <a href={p.links.case} class="media" aria-label={`${p.name} details`}><img src={p.image} alt={`${p.name} screenshot`} loading="lazy" /></a>
+  ) : p.art === 'route' ? (
+    <a href={p.links.case} class="media art" aria-label={`${p.name} details`}>
+      <svg viewBox="0 0 400 225" role="img" aria-label="Shipment route from Nashik to Dubai">
+        <path d="M70 150 C 150 40, 250 40, 330 110" class="route" />
+        <circle r="5" class="truck"><animateMotion dur="4s" repeatCount="indefinite" path="M70 150 C 150 40, 250 40, 330 110" /></circle>
+        <circle cx="70" cy="150" r="7" class="pin" /><circle cx="330" cy="110" r="7" class="pin end" />
+        <text x="70" y="178" text-anchor="middle" class="city">NASHIK</text><text x="330" y="138" text-anchor="middle" class="city">DUBAI</text>
+        <text x="200" y="205" text-anchor="middle" class="meta">on time · delay days · risk 0-100</text>
+        <g class="wx"><text x="150" y="55" class="meta">monsoon</text><text x="225" y="40" class="meta">cyclone</text><text x="285" y="72" class="meta">heat · fog</text></g>
+      </svg>
+    </a>
+  ) : null}
   <div class="body">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
       <h3 style="font-size:21px"><a href={p.links.case}>{p.name}</a></h3>
-      {p.live ? <span class="pill live"><span class="dot"></span>LIVE</span> : <span class="pill">{p.cat === 'analytics' ? 'ANALYTICS' : p.cat === 'enterprise' ? 'ENTERPRISE' : p.cat === 'ml' ? 'ML' : 'AI'}</span>}
+      {p.live ? <span class="pill live"><span class="dot"></span>LIVE</span> : <span class="pill">{p.cat === 'enterprise' ? 'ENTERPRISE' : p.cat === 'ml' ? 'ML' : 'AI'}</span>}
     </div>
     <p class="muted" style="margin:8px 0 0;font-size:15px;line-height:1.55">{p.desc}</p>
     {p.spec && (

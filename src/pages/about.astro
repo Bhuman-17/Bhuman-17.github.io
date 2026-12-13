@@ -13,7 +13,7 @@ const journey = [
   { when: '2026', what: 'NIIT, Building Agentic AI Systems', where: '300 hours · Excellent', text: 'Multi-agent systems, RAG, guardrails, LLMOps. Capstone: FinDoc.' },
 ];
 ---
-<Base title="About" section="About">
+<Base title="About" section="About" bg="pitch">
   <PageHead label="About" title="From engineering to agentic AI." lead="I'm Bhuman, an AI engineer in Pune. I like problems where a business process, messy data and a language model all meet." />
 
   <section class="wrap section" style="padding-top:64px">
@@ -76,7 +76,7 @@ const journey = [
     </div>
     <div class="grid g4" style="margin-top:24px">
       {sports.map((s, i) => (
-        <figure class="reveal" data-delay={i * 70}><div class="photo" style="aspect-ratio:3/4"><img src={s.image} alt={s.title} loading="lazy" /></div><figcaption><span style="color:var(--ink)">{s.title}</span><br />{s.org}</figcaption></figure>
+        <figure class="reveal" data-delay={i * 70}><div class="photo" style="aspect-ratio:3/4"><img src={s.image} alt={s.title} loading="lazy" /></div></figure>
       ))}
     </div>
     <div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;margin-top:24px">

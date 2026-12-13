@@ -1,32 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
-import Workflow from '../../components/Workflow.astro';
-import { mercedesAreas, mercedesFlows } from '../../data/site.js';
 ---
-<Base title="Enterprise Projects" section="Projects">
-  <PageHead crumbs={[{ label: 'Projects', href: '/projects/' }, { label: 'Enterprise' }]} label="Projects / Enterprise · Mercedes-Benz India" title="AI inside a real company." lead="17 AI agent and automation initiatives across 7 departments. Shown as conceptual workflows: no internal data, screens, rules or source code." />
-  <section class="wrap section" style="padding-top:48px">
-    <div class="section-head"><div class="label">01 / Workflows · pick one, click a stage</div></div>
-    <Workflow flows={mercedesFlows} id="ent-flows" />
-  </section>
-  <section class="wrap section">
-    <div class="label" style="margin-bottom:24px">02 / Across departments</div>
-    <div class="grid g4" style="gap:16px">
-      {mercedesAreas.map((a, i) => (
-        <div class="card lift reveal" data-delay={i * 50} style="padding:20px">
-          <div class="mono accent" style="font-size:11px;letter-spacing:.08em">{a.dept.toUpperCase()}</div>
-          <div style="font-size:15px;line-height:1.5;margin-top:10px">{a.work}</div>
-        </div>
-      ))}
-    </div>
-  </section>
-  <section class="wrap section">
-    <div class="label" style="margin-bottom:24px">03 / ML forecasting</div>
-    <div class="grid g2">
-      <div class="card lift reveal" style="padding:24px"><h3 style="font-size:20px">Sales forecasting</h3><p class="muted" style="font-size:14px;margin-top:8px">84.7% to 88.1% accuracy (WAPE 11.9% to 15.3%) across 1 to 13 month horizons on backtests.</p></div>
-      <div class="card lift reveal" data-delay="80" style="padding:24px"><h3 style="font-size:20px">Cash-flow forecasting</h3><p class="muted" style="font-size:14px;margin-top:8px">94.4% accuracy on monthly totals and R² of 0.83 over an 8-month backtest, on Azure Databricks.</p></div>
-    </div>
-    <div class="links"><a class="ulink accent" href="/experience/mercedes-benz/">Read the full Mercedes-Benz India page →</a></div>
-  </section>
+<Base title="Enterprise Projects" section="Projects" bg="circuit">
+  <meta http-equiv="refresh" content="0; url=/experience/mercedes-benz/#projects" />
+  <section class="wrap" style="padding:120px 0"><p>Enterprise projects now live on the <a class="ulink accent" href="/experience/mercedes-benz/#projects">Mercedes-Benz India page</a>.</p></section>
 </Base>

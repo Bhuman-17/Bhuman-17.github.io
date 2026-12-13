@@ -1,0 +1,41 @@
+---
+// Responsive SVG workflow: icon tiles joined by thin arrows, with a data dot flowing along each arrow.
+import { icons } from './icons.js';
+const { flow, accentLast = true, label = 'Workflow diagram' } = Astro.props;
+const W = 120, G = 40, T = 58, H = 150;
+const n = flow.length;
+const width = n * W + (n - 1) * G;
+const wrap = (s) => {
+  const words = s.split(' '); const lines = ['']; 
+  for (const w of words) { const cur = lines[lines.length - 1]; if ((cur + ' ' + w).trim().length > 15 && cur) lines.push(w); else lines[lines.length - 1] = (cur + ' ' + w).trim(); }
+  return lines.slice(0, 2);
+};
+const nodes = flow.map(([text, icon], i) => ({ text, icon, x: i * (W + G), lines: wrap(text) }));
+---
+<div class="svgflow">
+  <svg viewBox={`0 0 ${width} ${H}`} role="img" aria-label={`${label}: ${flow.map((f) => f[0]).join(', then ')}`} preserveAspectRatio="xMidYMid meet">
+    {nodes.map((nd, i) => i < n - 1 && (
+      <g class="edge">
+        <path d={`M ${nd.x + W / 2 + T / 2 + 6} 40 L ${nd.x + W + G + W / 2 - T / 2 - 10} 40`} class="edge-line" marker-end="url(#arrow)" />
+        <circle r="3" class="packet"><animateMotion dur="2.4s" repeatCount="indefinite" begin={`${i * 0.4}s`} path={`M ${nd.x + W / 2 + T / 2 + 6} 40 L ${nd.x + W + G + W / 2 - T / 2 - 12} 40`} /></circle>
+      </g>
+    ))}
+    {nodes.map((nd, i) => (
+      <g class={`node-g ${accentLast && i === n - 1 ? 'last' : ''}`} tabindex="0">
+        <title>{nd.text}</title>
+        <rect x={nd.x + W / 2 - T / 2} y="10" width={T} height={T} rx="14" class="tile" />
+        <g transform={`translate(${nd.x + W / 2 - 12} 28)`} class="ico" set:html={icons[nd.icon] || icons.check}></g>
+        <text x={nd.x + W / 2} y="96" class="lbl" text-anchor="middle">
+          {nd.lines.map((l, k) => <tspan x={nd.x + W / 2} dy={k === 0 ? 0 : 16}>{l}</tspan>)}
+        </text>
+        <text x={nd.x + W / 2} y="138" class="step" text-anchor="middle">{String(i + 1).padStart(2, '0')}</text>
+      </g>
+    ))}
+    <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 8 5 L 0 9" fill="none" stroke="currentColor" stroke-width="1.5" /></marker></defs>
+  </svg>
+  <ol class="vflow" aria-hidden="true">
+    {nodes.map((nd, i) => (
+      <li class={accentLast && i === n - 1 ? 'last' : ''}><span class="vt"><svg viewBox="0 0 24 24" width="18" height="18" set:html={icons[nd.icon] || icons.check}></svg></span><span>{nd.text}</span></li>
+    ))}
+  </ol>
+</div>

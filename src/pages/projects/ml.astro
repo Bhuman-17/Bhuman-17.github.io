@@ -6,10 +6,14 @@ const items = [
     problem: 'Vegetable shipments from Nashik to Dubai are perishable, and weather, mode and season decide whether they arrive on time.',
     built: 'A Streamlit app that loads three trained models to predict on-time vs delayed, estimate delay days and assign a risk score from 0 to 100, with weather-aware heuristics for monsoon, cyclone, heat and fog, and interactive Plotly visuals.',
     stack: ['scikit-learn', 'joblib', 'Streamlit', 'Plotly', 'Pandas'], code: 'https://github.com/Bhuman-17/Shipment-Predictor' },
+  { id: 'car-price', name: 'Car Price Prediction', kicker: 'Regression · Random Forest',
+    problem: 'Buyers and sellers of used cars need a fair price estimate from the car\'s specifications.',
+    built: 'A Streamlit app backed by a Random Forest regressor pipeline: enter brand, age, kilometres, seller type, fuel, transmission, mileage, engine, power and seats to get an estimated selling price.',
+    stack: ['Random Forest', 'scikit-learn', 'Streamlit', 'joblib'], code: 'https://github.com/Bhuman-17/Random-Forest-Regression---Car-Price-Prediction', live: 'https://bhuman-17-random-forest-regression---car-price-predi-app-1tytbr.streamlit.app/', image: '/shots/car-price-app.jpg' },
   { id: 'honda-engine', name: 'Honda Engine Recommender', kicker: 'Recommendation · Random Forest',
     problem: 'Choosing the right engine series means comparing many specifications against an application, power need and fuel type.',
-    built: 'A multi-page Flask app: a Random Forest classifier predicts the engine series, a regressor predicts specifications such as bore, stroke and power, and the closest feature matches give a top 3. Includes a Power BI dashboard of the engine data.',
-    stack: ['Random Forest', 'Flask', 'Jinja', 'Power BI', 'Pandas'], code: 'https://github.com/Bhuman-17/Honda-Engine-Recommender', image: '/shots/honda-prediction.jpg', image2: '/shots/honda-input.jpg' },
+    built: 'A multi-page Flask app: a Random Forest classifier predicts the engine series, a regressor predicts specifications such as bore, stroke and power, and the closest feature matches give a top 3.',
+    stack: ['Random Forest', 'Flask', 'Jinja', 'Pandas'], code: 'https://github.com/Bhuman-17/Honda-Engine-Recommender', image: '/shots/honda-prediction.jpg', image2: '/shots/honda-input.jpg' },
   { id: 'yolo', name: 'YOLOv11 Object Detection', kicker: 'Computer vision · Fine-tuned YOLO',
     problem: 'Real-time detection on images, videos and a live webcam, served from a simple web interface.',
     built: 'A Flask app running a fine-tuned YOLOv11 model with Ultralytics and OpenCV: upload files or stream the webcam with live bounding boxes, with results saved automatically.',
@@ -24,11 +28,11 @@ const items = [
     stack: ['TensorFlow', 'Keras', 'CNN'], code: 'https://github.com/Bhuman-17/CNN-Image-classifier' },
   { id: 'classic-ml', name: 'Regression & classification apps', kicker: 'Foundations · Deployed on Streamlit',
     problem: 'Core ML techniques, each taken all the way to a working web app.',
-    built: 'Employee attrition (logistic regression), car price prediction (Random Forest regression), salary prediction (linear regression) and multiple linear regression, each deployed as an interactive app.',
+    built: 'Employee attrition (logistic regression), salary prediction (linear regression) and multiple linear regression, each deployed as an interactive app.',
     stack: ['scikit-learn', 'Streamlit', 'joblib'], code: 'https://github.com/Bhuman-17' },
 ];
 ---
-<Base title="ML Projects" section="Projects">
+<Base title="ML Projects" section="Projects" bg="circuit">
   <PageHead crumbs={[{ label: 'Projects', href: '/projects/' }, { label: 'Machine Learning' }]} label="Projects / Machine learning" title="Models that ship as apps." lead="Classification, regression, recommendation and computer vision, each taken from notebook to a working app." />
   <section class="wrap section" style="padding-top:48px">
     {items.map((p, i) => (

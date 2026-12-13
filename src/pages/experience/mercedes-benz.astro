@@ -1,93 +1,128 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
-import Workflow from '../../components/Workflow.astro';
-import { mercedesAreas, mercedesFlows } from '../../data/site.js';
+import SvgFlow from '../../components/SvgFlow.astro';
+import { icons } from '../../components/icons.js';
+import { mbCategories, mbProjects, coreResponsibility, strengths } from '../../data/mercedes.js';
+const keyProjects = mbProjects.filter((p) => p.key);
 ---
-<Base title="Mercedes-Benz India" section="Experience">
-  <PageHead crumbs={[{ label: 'Experience', href: '/experience/' }, { label: 'Mercedes-Benz India' }]} label="Experience / 01 · Feb 2026 - Present · Pune · Hybrid" title="Mercedes-Benz India" lead="Graduate Engineer Trainee, AI &amp; Automation. Bringing <span class='accent'>AI agents, intelligent automation and ML forecasting</span> into the daily work of seven departments." />
-
-  <section class="wrap" style="margin-top:40px">
-    <div class="hero-photos">
-      <figure class="reveal"><div class="photo" style="aspect-ratio:4/5"><img src="/img/glc-plant.jpg" alt="Bhuman with the Electric GLC at the Mercedes-Benz India plant" style="object-position:center 65%" /></div><figcaption>Mercedes-Benz India plant, Chakan</figcaption></figure>
-      <figure class="reveal" data-delay="100"><div class="photo" style="aspect-ratio:4/5"><img src="/img/glc-launch.jpg" alt="Bhuman at the launch of the Electric GLC" style="object-position:center 60%" /></div><figcaption>Launch of the all-new Electric GLC</figcaption></figure>
-      <figure class="reveal" data-delay="200"><div class="photo" style="aspect-ratio:4/5"><img src="/img/spot-star-award.jpg" alt="Bhuman receiving the Spot Star Award" style="object-position:center 30%" /></div><figcaption>Receiving the Spot Star Award</figcaption></figure>
+<Base title="Mercedes-Benz India" section="Experience" bg="cars">
+  <section class="mb-hero">
+    <img src="/img/glc-launch.jpg" alt="" class="mb-hero-bg" aria-hidden="true" />
+    <div class="mb-hero-shade"></div>
+    <div class="wrap mb-hero-inner">
+      <div class="crumbs" style="padding-top:0;color:#cfcac0"><a class="ulink" href="/">Home</a> / <a class="ulink" href="/experience/">Experience</a> / <span style="color:#fff">Mercedes-Benz India</span></div>
+      <div class="label reveal" style="color:#cfcac0;margin-top:28px">Experience / 01 · Feb 2026 - Present · Pune · Hybrid</div>
+      <h1 class="reveal" data-delay="60">Mercedes-Benz India</h1>
+      <p class="reveal" data-delay="120" style="font-size:clamp(18px,2.2vw,22px);max-width:640px;color:#e9e6df">Graduate Engineer Trainee, AI &amp; Automation. Bringing <strong style="color:#fff">AI agents, intelligent automation and ML forecasting</strong> into the daily work of seven departments.</p>
+      <div class="hero-stats reveal" data-delay="180">
+        <div><b data-count>16</b><span>featured projects</span></div>
+        <div><b data-count>7</b><span>departments</span></div>
+        <div><b data-count>4</b><span>solution areas</span></div>
+      </div>
     </div>
   </section>
 
-  <section class="wrap" style="margin-top:48px">
-    <div class="stats">
-      <div class="stat reveal"><b>17</b><span>AI agent &amp; automation initiatives</span></div>
-      <div class="stat reveal" data-delay="70"><b>7</b><span>departments</span></div>
-      <div class="stat reveal" data-delay="140"><b>88.1%</b><span>sales forecast accuracy, 7 to 13 months</span></div>
-      <div class="stat reveal" data-delay="210"><b>94.4%</b><span>cash-flow accuracy, monthly totals</span></div>
-    </div>
-  </section>
-
-  <section class="wrap section">
-    <div class="label" style="margin-bottom:24px">01 / Where I work</div>
-    <div class="grid g4" style="gap:16px">
-      {mercedesAreas.map((a, i) => (
-        <div class="card lift reveal" data-delay={i * 50} style="padding:20px">
-          <div class="mono accent" style="font-size:11px;letter-spacing:.08em">{a.dept.toUpperCase()}</div>
-          <div style="font-size:15px;line-height:1.5;margin-top:10px">{a.work}</div>
-        </div>
+  <section class="wrap section" style="padding-top:72px">
+    <div class="section-head"><div class="label">01 / Key projects</div><span class="mono muted" style="font-size:12px">Hover the steps. Every diagram is conceptual.</span></div>
+    <div class="grid" style="gap:20px">
+      {keyProjects.map((p, i) => (
+        <article class="card lift reveal key" data-delay={(i % 2) * 80}>
+          <div class="body prow">
+            <div>
+            <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline">
+              <span class="mono accent" style="font-size:12px">{p.n} · {mbCategories.find((c) => c.id === p.cat).label.toUpperCase()}</span>
+              <span class="pill" style="color:var(--accent);border-color:var(--accent)">KEY PROJECT</span>
+            </div>
+            <h3 style="font-size:23px;margin:12px 0 6px">{p.title}</h3>
+            <p class="muted" style="font-size:15px">{p.desc}</p>
+            {p.metrics && <div class="metrics">{p.metrics.map((m) => <div><b data-count>{m[0]}</b><span>{m[1]}</span></div>)}</div>}
+            <div class="mono muted" style="font-size:12px;margin-top:14px">BUILT WITH · {p.tools}</div>
+            </div>
+            <SvgFlow flow={p.flow} label={p.title} />
+          </div>
+        </article>
       ))}
     </div>
   </section>
 
-  <section class="wrap section">
-    <div class="section-head"><div class="label">02 / Selected workflows · click a stage</div><span class="mono muted" style="font-size:11px">Conceptual diagrams. No internal data, screens or rules.</span></div>
-    <Workflow flows={mercedesFlows} id="mb-flows" />
-  </section>
-
-  <section class="wrap section">
-    <div class="label" style="margin-bottom:24px">03 / ML forecasting · backtested</div>
-    <div class="grid g2">
-      <article class="card lift reveal" style="padding:24px">
-        <h3 style="font-size:20px">Sales forecasting</h3>
-        <p class="muted" style="margin:8px 0 0;font-size:14px;line-height:1.6">Monthly vehicle volumes from historical sales, stock availability, CBU arrivals, new model launches, order intake, leads and festive seasons.</p>
-        <dl class="spec" style="grid-template-columns:1fr auto">
-          <dt>1 to 3 months</dt><dd>84.7% · WAPE 15.3%</dd>
-          <dt>4 to 6 months</dt><dd>86.5% · WAPE 13.5%</dd>
-          <dt>7 to 13 months</dt><dd class="accent">88.1% · WAPE 11.9%</dd>
-        </dl>
-      </article>
-      <article class="card lift reveal" data-delay="80" style="padding:24px">
-        <h3 style="font-size:20px">Cash-flow forecasting</h3>
-        <p class="muted" style="margin:8px 0 0;font-size:14px;line-height:1.6">Daily cash flow on Azure Databricks with an ExtraTrees model, backtested over eight months.</p>
-        <dl class="spec" style="grid-template-columns:1fr auto">
-          <dt>Monthly totals</dt><dd class="accent">94.4% · error 5.65%</dd>
-          <dt>Daily</dt><dd>76.7% · WAPE 23.3%</dd>
-          <dt>R²</dt><dd>0.83</dd>
-        </dl>
-      </article>
+  <section class="wrap section" id="projects">
+    <div class="section-head"><div class="label">02 / All 16 projects</div><span class="mono muted" style="font-size:12px">No internal data, screens, names or rules</span></div>
+    <div class="tabs" role="tablist" aria-label="Filter projects by area">
+      <button class="tab on" data-mb="all" role="tab" aria-selected="true">All <span class="mono">16</span></button>
+      {mbCategories.map((c) => <button class="tab" data-mb={c.id} role="tab" aria-selected="false">{c.label} <span class="mono">{c.count}</span></button>)}
     </div>
-    <p class="mono muted" style="margin-top:12px;font-size:11px">Accuracy = 100 minus WAPE on historical backtests.</p>
-  </section>
-
-  <section class="wrap section">
-    <div class="label" style="margin-bottom:24px">04 / Also delivered</div>
-    <div class="rows">
-      <div class="row reveal" style="grid-template-columns:200px minmax(0,1fr)"><span class="when">SharePoint</span><span><strong style="font-weight:600">IT Support Connect.</strong> <span class="muted">A legacy support site rebuilt as a self-service hub: tickets, IT shop, app launcher and guides.</span></span></div>
-      <div class="row reveal" style="grid-template-columns:200px minmax(0,1fr)"><span class="when">Web app</span><span><strong style="font-weight:600">Proforma Quotation.</strong> <span class="muted">A quotation web app for Sales, hosted on GitHub Pages.</span></span></div>
-      <div class="row reveal" style="grid-template-columns:200px minmax(0,1fr)"><span class="when">IT operations</span><span><strong style="font-weight:600">SA, PR, PO and invoice cycle.</strong> <span class="muted">End-to-end ownership for IT Sales and Marketing, with stakeholders in Germany.</span></span></div>
-    </div>
-  </section>
-
-  <section class="wrap section">
-    <div class="label" style="margin-bottom:24px">05 / The team</div>
-    <figure class="reveal"><div class="photo" style="aspect-ratio:16/8"><img src="/img/mercedes-team.jpg" alt="Bhuman with the Mercedes-Benz India team and trophy" loading="lazy" /></div><figcaption>With the team at Mercedes-Benz India</figcaption></figure>
-  </section>
-
-  <section class="wrap section">
-    <div class="grid g2" style="align-items:center">
-      <figure class="reveal"><div class="photo" style="aspect-ratio:1/1;max-width:420px"><img src="/img/spot-star-card.jpg" alt="Spot Star Award card" /></div></figure>
-      <div class="reveal" data-delay="100">
-        <div class="label">Recognition</div>
-        <h3 style="font-size:28px;margin:12px 0 10px">Spot Star Award, 2026</h3>
-        <p class="muted" style="font-size:16px">“You are spotted doing a great job!” Peer recognition at Mercedes-Benz India, signed and handed over at my desk.</p>
+    {mbCategories.map((c, ci) => (
+      <div class="mb-group" data-group={c.id}>
+        <div class="group-head reveal"><span class="mono accent">{String(ci + 1).padStart(2, '0')}</span><h2>{c.label}</h2><span class="mono muted">{c.count} projects</span></div>
+        <div class="grid" style="gap:16px">
+          {mbProjects.filter((p) => p.cat === c.id).map((p, i) => (
+            <article class="card lift reveal proj" id={`p${p.n}`}>
+              <div class="body prow">
+                <div>
+                <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline">
+                  <span class="mono muted" style="font-size:12px">PROJECT {p.n}</span>
+                  {p.key && <span class="pill" style="color:var(--accent);border-color:var(--accent)">KEY</span>}
+                </div>
+                <h3 style="font-size:19px;margin:8px 0 6px">{p.title}</h3>
+                <p class="muted" style="font-size:14px">{p.desc}</p>
+                <div class="mono muted" style="font-size:11px;margin-top:10px">{p.tools}</div>
+                </div>
+                <SvgFlow flow={p.flow} label={p.title} />
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
+    ))}
+  </section>
+
+  <section class="wrap section">
+    <div class="label" style="margin-bottom:24px">03 / Core functional responsibility</div>
+    <div class="card reveal" style="padding:28px">
+      <div class="core">
+        <div>
+          <h3 style="font-size:22px;margin-bottom:8px">{coreResponsibility.title}</h3>
+          <p class="muted" style="font-size:15px">{coreResponsibility.desc}</p>
+        </div>
+        <SvgFlow flow={coreResponsibility.flow} label={coreResponsibility.title} />
+      </div>
+    </div>
+  </section>
+
+  <section class="moments section">
+    <img src="/img/glc-plant.jpg" alt="" class="moments-bg" aria-hidden="true" />
+    <div class="moments-shade"></div>
+    <div class="wrap" style="position:relative">
+      <div class="label" style="color:#cfcac0;margin-bottom:24px">04 / Moments</div>
+      <div class="moments-grid">
+        <figure class="reveal m-big">
+          <div class="photo" style="aspect-ratio:4/5"><img src="/img/spot-star-award.jpg" alt="Bhuman receiving the Spot Star Award from Shraddha Ukalkar" style="filter:none;object-position:center 30%" /></div>
+          <figcaption style="color:#e9e6df"><strong style="color:#fff;font-family:var(--sans);font-size:15px">Spot Star Award, 2026</strong><br />Presented by Shraddha Ukalkar, CIO, Mercedes-Benz India</figcaption>
+        </figure>
+        <div class="m-side">
+          <figure class="reveal" data-delay="80">
+            <div class="photo" style="aspect-ratio:16/9"><img src="/img/mercedes-team.jpg" alt="Bhuman with the team and Vyankatesh Kulkarni" style="filter:none" /></div>
+            <figcaption style="color:#e9e6df"><strong style="color:#fff;font-family:var(--sans);font-size:15px">With the team</strong><br />With Vyankatesh Kulkarni (third from left), Executive Director, Head of Operations, Mercedes-Benz India</figcaption>
+          </figure>
+          <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px">
+            <figure class="reveal" data-delay="120"><div class="photo" style="aspect-ratio:1/1"><img src="/img/glc-plant.jpg" alt="Bhuman with the Electric GLC at the plant" style="filter:none;object-position:center 65%" /></div><figcaption style="color:#cfcac0">The Electric GLC at the Chakan plant</figcaption></figure>
+            <figure class="reveal" data-delay="160"><div class="photo" style="aspect-ratio:1/1"><img src="/img/spot-star-card.jpg" alt="Spot Star Award card" style="filter:none" /></div><figcaption style="color:#cfcac0">"You are spotted doing a great job!"</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><div class="label">05 / What stakeholders said</div><span class="mono muted" style="font-size:12px">Combined from stakeholder feedback across departments</span></div>
+    <div class="grid g4" style="gap:16px">
+      {strengths.map((s, i) => (
+        <div class="card lift reveal strength" data-delay={(i % 4) * 60} style="padding:22px">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="accent" aria-hidden="true" set:html={icons[s.icon]}></svg>
+          <h3 style="font-size:17px;margin:14px 0 6px">{s.t}</h3>
+          <p class="muted" style="font-size:14px">{s.d}</p>
+        </div>
+      ))}
     </div>
   </section>
 
@@ -96,7 +131,47 @@ import { mercedesAreas, mercedesFlows } from '../../data/site.js';
     <a class="ulink" href="/experience/eclerx/">Next: eClerx Services →</a>
   </section>
 </Base>
+
 <style>
-  .hero-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  @media (max-width: 720px) { .hero-photos { grid-template-columns: 1fr 1fr; } .hero-photos figure:last-child { display: none; } }
+  .mb-hero { position: relative; min-height: 560px; display: flex; align-items: flex-end; overflow: hidden; margin-top: 0; }
+  .mb-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; transform: scale(1.05); animation: slowzoom 18s ease-in-out infinite alternate; }
+  .mb-hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,.35) 0%, rgba(10,10,10,.55) 45%, rgba(10,10,10,.92) 100%); }
+  .mb-hero-inner { position: relative; padding-top: 56px; padding-bottom: 56px; color: #fff; width: 100%; }
+  .mb-hero h1 { font-size: clamp(44px, 7vw, 80px); line-height: 1; letter-spacing: -0.045em; margin: 14px 0 16px; color: #fff; }
+  .hero-stats { display: flex; gap: 48px; margin-top: 32px; flex-wrap: wrap; }
+  .hero-stats b { display: block; font-size: 40px; font-weight: 600; letter-spacing: -0.03em; }
+  .hero-stats span { font: 12px var(--mono); color: #cfcac0; }
+  @keyframes slowzoom { from { transform: scale(1.05); } to { transform: scale(1.12) translateY(-10px); } }
+  .metrics { display: flex; gap: 32px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); flex-wrap: wrap; }
+  .metrics b { display: block; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; color: var(--accent); }
+  .metrics span { font: 12px var(--mono); color: var(--muted); }
+  .tabs { margin-bottom: 8px; }
+  .tab .mono { font-size: 11px; opacity: .7; margin-left: 4px; }
+  .mb-group { margin-top: 40px; }
+  .group-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
+  .group-head h2 { font-size: 24px; }
+  .group-head .mono { font-size: 12px; }
+  .prow { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.5fr); gap: 32px; align-items: center; }
+  @media (max-width: 900px) { .prow { grid-template-columns: 1fr; gap: 16px; } }
+  .core { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 32px; align-items: center; }
+  @media (max-width: 860px) { .core { grid-template-columns: 1fr; } }
+  .moments { position: relative; margin-top: 88px; padding: 88px 0; overflow: hidden; }
+  .moments-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(6px) brightness(.55); transform: scale(1.08); }
+  .moments-shade { position: absolute; inset: 0; background: rgba(12,12,12,.55); }
+  .moments-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 24px; align-items: start; }
+  .m-side { display: grid; gap: 24px; }
+  @media (max-width: 860px) { .moments-grid { grid-template-columns: 1fr; } }
+  .strength svg { transition: transform .3s ease; }
+  .strength:hover svg { transform: rotate(-8deg) scale(1.15); }
 </style>
+
+<script is:inline>
+  (() => {
+    const tabs = document.querySelectorAll('[data-mb]'), groups = document.querySelectorAll('[data-group]');
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      tabs.forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-selected', 'false'); });
+      t.classList.add('on'); t.setAttribute('aria-selected', 'true');
+      groups.forEach((g) => { const show = t.dataset.mb === 'all' || g.dataset.group === t.dataset.mb; g.style.display = show ? '' : 'none'; if (show) g.querySelectorAll('.reveal').forEach((r) => r.classList.add('in')); });
+    }));
+  })();
+</script>

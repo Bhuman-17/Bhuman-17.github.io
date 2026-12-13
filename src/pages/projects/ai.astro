@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects } from '../../data/site.js';
+const list = projects.filter((p) => p.cat === 'agentic');
+---
+<Base title="AI Projects" section="Projects">
+  <PageHead crumbs={[{ label: 'Projects', href: '/projects/' }, { label: 'AI Projects' }]} label="Projects / Agentic & generative AI" title="Agents that show their work." lead="Two live multi-agent products built end to end: orchestration, retrieval, guardrails, evaluation and deployment." />
+  <section class="wrap section" style="padding-top:48px">
+    <div class="grid g2">{list.map((p) => <ProjectCard p={p} />)}</div>
+  </section>
+  <section class="wrap section">
+    <div class="label" style="margin-bottom:24px">What both have in common</div>
+    <div class="grid g3">
+      <div class="card lift reveal" style="padding:24px"><h3 style="font-size:18px;margin-bottom:8px">LangGraph orchestration</h3><p class="muted" style="font-size:15px">Explicit graphs with checkpoints and interrupts, so every step can be traced, tested and resumed.</p></div>
+      <div class="card lift reveal" data-delay="80" style="padding:24px"><h3 style="font-size:18px;margin-bottom:8px">Grounded answers</h3><p class="muted" style="font-size:15px">RAG with page-level citations. Numbers come from tested code, never from the model.</p></div>
+      <div class="card lift reveal" data-delay="160" style="padding:24px"><h3 style="font-size:18px;margin-bottom:8px">Measured quality</h3><p class="muted" style="font-size:15px">SLO targets, golden datasets, LLM judges and Langfuse traces, with misses published alongside fix plans.</p></div>
+    </div>
+  </section>
+</Base>

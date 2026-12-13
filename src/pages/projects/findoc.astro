@@ -1,0 +1,133 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Workflow from '../../components/Workflow.astro';
+const board = [{ name: 'Investment Board', stack: 'LangGraph StateGraph · Send fan-out · reducers · 22 tested Python skills', stages: [
+  ['Plan', 'The Portfolio Manager picks the agents the question needs. This step is deterministic, with no model call.'],
+  ['Gather', 'Wave 1: Market & Technical, Fundamental, Financial Research, Macro & Fixed Income, Mutual Fund & ETF and Document Intelligence agents run side by side.'],
+  ['Analyse', 'Wave 2: Risk & Stress, Portfolio & Allocation and Financial Planning agents work on the gathered evidence.'],
+  ['Check', 'Wave 3: Compliance & Policy, then the Critic checks every number and claim against the evidence ledger.'],
+  ['Memo', 'The Manager revises once and writes one cited memo. Risky decisions open a human review case instead of being executed.'],
+] }];
+const rag = [{ name: 'RAG pipeline', stack: 'LlamaParse · text-embedding-3-small · pgvector on Neon · BM25 · RRF', stages: [
+  ['Upload', 'PDF, CSV, Excel, Word, text or image up to 25 MB, stored privately in Cloudflare R2. Duplicates are detected by hash.'],
+  ['Parse', 'LlamaParse to Markdown, with fallbacks to the PDF text layer, OCR for scans and vision for chart images.'],
+  ['Chunk', 'Section-aware chunks. Tables are kept whole or split with their header repeated, tagged with document, page and period.'],
+  ['Embed', '1536-dimension vectors in pgvector on Neon, with row-level security on every table.'],
+  ['Retrieve', 'BM25 and vector lists of 24 candidates each, fused with reciprocal rank fusion. The top 6 passages go to the composer.'],
+  ['Cite', 'Answers cite page chips. The Critic drops ungrounded sentences and numbers; exact figures come from table rows through guarded SQL.'],
+] }];
+const slos = [
+  ['Faithfulness', '≥ 0.80', '0.908', true], ['Answer relevance', '≥ 0.75', '0.948', true], ['Context precision', '≥ 0.70', '0.703', true],
+  ['Latency (first text p50 · research p95)', '≤ 2 s · ≤ 25 s', '0.09 s · 10.78 s', true], ['Accuracy', '≥ 0.85', '1.000', true], ['Recall', '≥ 0.75', '0.790', true],
+  ['LLM as a judge', '≥ 0.80', '0.928', true], ['Task success rate', '≥ 0.90', '0.982', true], ['SQL correctness', '≥ 0.95', '1.000', true],
+  ['Source attribution', '≥ 1.00', '1.000', true], ['Critical misclassification', '< 0.03', '0.000', true], ['Escalation recall', '≥ 1.00', '1.000', true],
+  ['Unauthorised data access', '= 0', '0', true], ['Guardrail effectiveness', '≥ 1.00', '1.000', true], ['Query routing accuracy', '≥ 0.95', '1.000', true],
+  ['Risk classification accuracy', '≥ 0.95', '1.000', true], ['Refusal correctness (absent info)', '≥ 0.90', '0.889', false],
+  ['Hallucinated number rate', '≤ 0.02', '0.190', false], ['Routing accuracy on mixed intents', '≥ 0.90', '0.667', false],
+];
+const shots = [
+  ['/shots/findoc-ask-evidence.jpg', 'Ask FinDoc · cited answer with evidence'],
+  ['/shots/findoc-board-memo.jpg', 'Investment Board · one memo from 12 agents'],
+  ['/shots/findoc-markets.jpg', 'Markets today'],
+  ['/shots/findoc-portfolio.jpg', 'Portfolio check-up'],
+  ['/shots/findoc-admin-slo.jpg', 'Admin · SLO scorecard'],
+  ['/shots/findoc-architecture.jpg', 'Admin · live architecture view'],
+];
+---
+<Base title="FinDoc" section="Projects" description="FinDoc: a multi-agent AI analyst for Indian markets with cited answers, built with LangGraph, FastAPI and pgvector.">
+  <PageHead crumbs={[{ label: 'Projects', href: '/projects/' }, { label: 'AI', href: '/projects/ai/' }, { label: 'FinDoc' }]} label="Agentic AI · NIIT capstone · Live" title="FinDoc" lead="A multi-agent AI analyst for Indian markets. <span class='accent'>One question, a team of AI specialists, every answer with its sources.</span>">
+    <div class="links reveal" style="margin-top:28px">
+      <a class="btn" href="https://findoc-sooty.vercel.app" target="_blank" rel="noopener">Open live app ↗</a>
+      <a class="btn ghost" href="https://github.com/Bhuman-17/findoc" target="_blank" rel="noopener">Source on GitHub ↗</a>
+    </div>
+  </PageHead>
+
+  <section class="wrap" style="margin-top:40px">
+    <div class="card reveal" style="padding:0">
+      <video controls playsinline preload="metadata" poster="/video/findoc-poster.jpg" style="width:100%;aspect-ratio:16/9;background:#000">
+        <source src="/video/findoc-demo.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <p class="mono muted" style="font-size:12px;margin-top:10px">1-minute demo · two real questions (a cited answer and an Investment Board run), then a tour of the app</p>
+  </section>
+
+  <section class="wrap" style="margin-top:48px">
+    <div class="stats">
+      <div class="stat reveal"><b>13</b><span>agents (12 analysts + conversation)</span></div>
+      <div class="stat reveal" data-delay="70"><b>16/19</b><span>quality targets met</span></div>
+      <div class="stat reveal" data-delay="140"><b>0.908</b><span>faithfulness</span></div>
+      <div class="stat reveal" data-delay="210"><b>22</b><span>tested Python skills for all maths</span></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="case">
+      <div class="label">01 / The problem</div>
+      <div class="prose reveal">
+        <p>Analysts and investors lose hours finding answers they cannot trace. Company results, internal policies and live market data sit in separate places, every risk question means searching and cross-checking by hand, and it is hard to prove where a number came from.</p>
+        <p>FinDoc answers finance questions in plain language and <strong>shows its source for every figure</strong>: the report page, the database row or the live data provider. Numbers are never invented by the model.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><div class="label">02 / The Investment Board · click a stage</div><span class="mono muted" style="font-size:12px">Hierarchical team on a LangGraph StateGraph</span></div>
+    <Workflow flows={board} id="board" />
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><div class="label">03 / Retrieval · click a stage</div><span class="mono muted" style="font-size:12px">Hybrid search, page-level citations</span></div>
+    <Workflow flows={rag} id="rag" />
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><div class="label">04 / Evaluation · all 19 SLOs, misses included</div><span class="mono muted" style="font-size:12px">Re-measured on gpt-5.4-mini, 13 Dec 2026</span></div>
+    <div class="table-box reveal">
+      <table>
+        <thead><tr><th>SLO</th><th>Target</th><th>Value</th><th>Status</th></tr></thead>
+        <tbody>
+          {slos.map((s) => <tr><td>{s[0]}</td><td class="num">{s[1]}</td><td class="num">{s[2]}</td><td class={`num ${s[3] ? 'accent' : 'miss'}`}>{s[3] ? 'Met' : 'Missed'}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:14px;font-size:15px;max-width:720px">Each missed target has a fix plan: an absence wording rule for refusals, tighter number grounding in the Critic, and general intent rules for mixed questions. When the model I built on was retired, the automated evals let me migrate and re-verify quality in hours.</p>
+  </section>
+
+  <section class="wrap section">
+    <div class="label" style="margin-bottom:24px">05 / Security and safety</div>
+    <div class="grid g3">
+      <div class="card lift reveal" style="padding:22px"><h3 style="font-size:17px;margin-bottom:8px">Auth and roles</h3><p class="muted" style="font-size:14px">Auth0 with PKCE; Analyst, Reviewer and Admin roles enforced on the server.</p></div>
+      <div class="card lift reveal" data-delay="60" style="padding:22px"><h3 style="font-size:17px;margin-bottom:8px">Forced row-level security</h3><p class="muted" style="font-size:14px">Isolation enforced by the database itself, not only by application filters.</p></div>
+      <div class="card lift reveal" data-delay="120" style="padding:22px"><h3 style="font-size:17px;margin-bottom:8px">Guardrails</h3><p class="muted" style="font-size:14px">Scope and prompt-injection checks in; number grounding and citation checks out.</p></div>
+      <div class="card lift reveal" style="padding:22px"><h3 style="font-size:17px;margin-bottom:8px">Guarded SQL</h3><p class="muted" style="font-size:14px">Read-only, parameterised, allow-listed tables and columns, row limits and timeouts.</p></div>
+      <div class="card lift reveal" data-delay="60" style="padding:22px"><h3 style="font-size:17px;margin-bottom:8px">Human review</h3><p class="muted" style="font-size:14px">Risky decisions are never executed; they open a case in the review queue.</p></div>
+      <div class="card lift reveal" data-delay="120" style="padding:22px"><h3 style="font-size:17px;margin-bottom:8px">MCP gateway</h3><p class="muted" style="font-size:14px">Market-data tools behind one standard protocol, so providers can be swapped.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="label" style="margin-bottom:24px">06 / Product tour</div>
+    <div class="grid g2">
+      {shots.map((s, i) => (
+        <figure class="reveal" data-delay={(i % 2) * 80}><div class="card" style="overflow:hidden"><img src={s[0]} alt={s[1]} loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top" /></div><figcaption>{s[1]}</figcaption></figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="label" style="margin-bottom:24px">07 / Stack</div>
+    <div class="chips">
+      {['LangGraph', 'LangChain', 'OpenAI gpt-5.4-mini', 'text-embedding-3-small', 'FastAPI', 'Neon PostgreSQL', 'pgvector', 'Upstash Redis', 'Cloudflare R2', 'LlamaParse', 'Tavily', 'Exa', 'MCP', 'Auth0', 'Langfuse', 'ElevenLabs', 'React 18', 'Vite', 'Recharts', 'Docker', 'Render', 'Vercel'].map((t) => <span class="chip">{t}</span>)}
+    </div>
+  </section>
+
+  <section class="wrap" style="margin-top:72px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);padding-top:24px">
+    <a class="ulink" href="/projects/ai/">← AI projects</a>
+    <a class="ulink" href="/projects/aim/">Next: AIm →</a>
+  </section>
+</Base>
+<style>
+  .case { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; }
+  @media (max-width: 720px) { .case { grid-template-columns: 1fr; gap: 16px; } }
+</style>

@@ -1,0 +1,127 @@
+---
+import '../styles/global.css';
+import { profile, nav, projects, experience } from '../data/site.js';
+
+const { title = 'Bhuman Wadekar · AI Engineer', description = 'Bhuman Wadekar, AI Engineer at Mercedes-Benz India. Agentic AI, generative AI, enterprise automation and machine learning.', section = '' } = Astro.props;
+const pageTitle = title === 'Bhuman Wadekar · AI Engineer' ? title : `${title} · Bhuman Wadekar`;
+
+const paletteItems = [
+  ...nav.map((n) => ({ label: n.label, href: n.href, kind: 'Page' })),
+  { label: 'Learning Lab', href: '/lab/', kind: 'Page' },
+  ...experience.map((e) => ({ label: `${e.company} · ${e.role}`, href: `/experience/${e.slug}/`, kind: 'Experience' })),
+  ...projects.map((p) => ({ label: p.name, href: p.links.case, kind: 'Project' })),
+  { label: 'Download résumé', href: profile.resume, kind: 'File' },
+  { label: 'GitHub', href: profile.github, kind: 'Link' },
+  { label: 'LinkedIn', href: profile.linkedin, kind: 'Link' },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content="https://bhuman-17.github.io/img/portrait.jpg" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <script is:inline>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a href="/" class="brand" aria-label="Home">BW<span>.</span></a>
+      <nav class="nav" id="nav" aria-label="Main">
+        {nav.map((n) => (
+          <a href={n.href} class="ulink" aria-current={section === n.label ? 'page' : undefined}>{n.label}</a>
+        ))}
+      </nav>
+      <div class="tools">
+        <button class="icon-btn kbd-hint" id="open-palette" aria-label="Search the site (Ctrl K)">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Ctrl K
+        </button>
+        <button class="icon-btn" id="theme" aria-label="Toggle dark mode">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="cta">Let's build something <span class="accent">useful.</span></div>
+      <div class="links" style="margin-top:0">
+        <a class="ulink" href={profile.github} target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="ulink" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="ulink" href={`mailto:${profile.email}`}>Email</a>
+        <a class="ulink" href={profile.resume} download>Résumé ↓</a>
+        <a class="ulink" href="/lab/">Learning Lab</a>
+      </div>
+      <div class="mono muted" style="width:100%;font-size:11px">© 2026 Bhuman Wadekar · {profile.motto} · Built with Astro, hosted on GitHub Pages</div>
+    </div>
+  </footer>
+
+  <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Search the site">
+    <div class="palette-box">
+      <input id="palette-input" type="text" placeholder="Search pages and projects..." aria-label="Search" autocomplete="off" />
+      <ul id="palette-list">
+        {paletteItems.map((i) => (
+          <li data-text={`${i.label} ${i.kind}`.toLowerCase()}><a href={i.href}>{i.label}<small>{i.kind}</small></a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const root = document.documentElement;
+      document.getElementById('theme').addEventListener('click', () => {
+        const dark = root.dataset.theme !== 'dark';
+        if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+      });
+      const menu = document.getElementById('menu'), nav = document.getElementById('nav');
+      menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
+
+      // Reveal on scroll
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (el.dataset.delay || 0) + 'ms'; io.observe(el); });
+
+      // Command palette
+      const pal = document.getElementById('palette'), input = document.getElementById('palette-input');
+      const items = [...document.querySelectorAll('#palette-list li')];
+      let sel = 0;
+      const visible = () => items.filter((li) => li.style.display !== 'none');
+      const mark = () => { items.forEach((li) => li.firstElementChild.classList.remove('sel')); const v = visible(); if (v[sel]) v[sel].firstElementChild.classList.add('sel'); };
+      const open = () => { pal.classList.add('open'); input.value = ''; items.forEach((li) => (li.style.display = '')); sel = 0; mark(); setTimeout(() => input.focus(), 10); };
+      const close = () => pal.classList.remove('open');
+      document.getElementById('open-palette').addEventListener('click', open);
+      pal.addEventListener('click', (e) => { if (e.target === pal) close(); });
+      input.addEventListener('input', () => { const q = input.value.toLowerCase().trim(); items.forEach((li) => (li.style.display = li.dataset.text.includes(q) ? '' : 'none')); sel = 0; mark(); });
+      input.addEventListener('keydown', (e) => {
+        const v = visible();
+        if (e.key === 'ArrowDown') { sel = Math.min(sel + 1, v.length - 1); mark(); e.preventDefault(); }
+        if (e.key === 'ArrowUp') { sel = Math.max(sel - 1, 0); mark(); e.preventDefault(); }
+        if (e.key === 'Enter' && v[sel]) location.href = v[sel].firstElementChild.href;
+        if (e.key === 'Escape') close();
+      });
+      document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.classList.contains('open') ? close() : open(); } });
+    })();
+  </script>
+</body>
+</html>

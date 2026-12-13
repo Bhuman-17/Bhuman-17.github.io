@@ -1,0 +1,15 @@
+---
+const { crumbs = [], label = '', title, lead = '' } = Astro.props;
+---
+<div class="wrap">
+  <div class="crumbs reveal">
+    <a class="ulink" href="/">Home</a>
+    {crumbs.map((c) => (c.href ? <> / <a class="ulink" href={c.href}>{c.label}</a></> : <> / <span style="color:var(--ink)">{c.label}</span></>))}
+  </div>
+  <div class="page-head">
+    {label && <div class="label reveal">{label}</div>}
+    <h1 class="reveal" data-delay="60">{title}</h1>
+    {lead && <p class="lead muted reveal" data-delay="120" set:html={lead}></p>}
+    <slot />
+  </div>
+</div>

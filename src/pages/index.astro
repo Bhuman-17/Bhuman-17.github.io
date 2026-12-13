@@ -1,0 +1,128 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ToolStack from '../components/ToolStack.astro';
+import { profile, stats, projects, experience } from '../data/site.js';
+const featured = projects.filter((p) => p.featured);
+const enterprise = projects.find((p) => p.slug === 'mb-enterprise');
+---
+<Base section="Home">
+  <section class="wrap hero">
+    <div class="hero-text">
+      <div class="status reveal"><span class="dot"></span>{profile.status}</div>
+      <h1 class="reveal" data-delay="80">{profile.name}</h1>
+      <p class="tagline reveal" data-delay="160">{profile.taglineStart} <span class="phrase" id="phrase">{profile.phrases[0]}</span></p>
+      <p class="intro muted reveal" data-delay="240">I design <strong>multi-agent LLM applications</strong>, <strong>enterprise AI agents</strong> and <strong>ML forecasting</strong>, and I measure every one with evals before it ships.</p>
+      <div class="reveal" data-delay="320" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px">
+        <a class="btn" href="/projects/">View projects →</a>
+        <a class="btn ghost" href={profile.resume} download>Download résumé ↓</a>
+      </div>
+    </div>
+    <figure class="portrait reveal" data-delay="200">
+      <img src="/img/portrait.jpg" alt="Portrait of Bhuman Wadekar" width="630" height="660" />
+    </figure>
+  </section>
+
+  <section class="wrap reveal" style="margin-top:8px">
+    <div class="card trace">
+      <div class="mono muted" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px">
+        <span>findoc / investment-board · agent trace</span><span>research p95 10.8 s · 16/19 SLOs met</span>
+      </div>
+      <div class="flow" style="margin-top:16px">
+        <span class="node" style="cursor:default">question</span><div class="wire"></div>
+        <span class="node" style="cursor:default">router</span><div class="wire"></div>
+        <span class="node" style="cursor:default">6 research agents</span><div class="wire"></div>
+        <span class="node" style="cursor:default">risk + policy</span><div class="wire"></div>
+        <span class="node" style="cursor:default;border-color:var(--accent);color:var(--accent)">critic ✓</span><div class="wire"></div>
+        <span class="node end" style="cursor:default">cited memo</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="margin-top:40px">
+    <div class="stats">
+      {stats.map((s, i) => <div class="stat reveal" data-delay={i * 70}><b>{s.n}</b><span>{s.l}</span></div>)}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><div class="label">01 / Selected work</div><a class="ulink" href="/projects/">All projects →</a></div>
+    <div class="grid g2">
+      {featured.map((p) => <ProjectCard p={p} />)}
+    </div>
+    <div class="grid g2" style="margin-top:24px">
+      <a href="/projects/enterprise/" class="card lift reveal" style="padding:24px;display:block">
+        <div class="label" style="font-size:11px">Enterprise · Mercedes-Benz India</div>
+        <h3 style="font-size:20px;margin:10px 0 6px">AI agents &amp; automation</h3>
+        <p class="muted" style="font-size:14px;line-height:1.55;margin-bottom:20px">{enterprise.desc}</p>
+        <div class="flow mono" style="font-size:11px;gap:6px">
+          <span class="node" style="padding:6px 8px;min-height:0;font-size:11px">Invoice in</span><div class="wire"></div>
+          <span class="node" style="padding:6px 8px;min-height:0;font-size:11px">AI extraction</span><div class="wire"></div>
+          <span class="node" style="padding:6px 8px;min-height:0;font-size:11px">Master checks</span><div class="wire"></div>
+          <span class="node" style="padding:6px 8px;min-height:0;font-size:11px;border-color:var(--accent);color:var(--accent)">Smart routing</span>
+        </div>
+      </a>
+      <a href="/projects/ml/" class="card lift reveal" style="padding:24px;display:block" data-delay="80">
+        <div class="label" style="font-size:11px">Machine learning · Analytics</div>
+        <h3 style="font-size:20px;margin:10px 0 6px">Models &amp; dashboards</h3>
+        <p class="muted" style="font-size:14px;line-height:1.55;margin-bottom:16px">Shipment Delay Predictor, Honda Engine Recommender, YOLOv11 detection, SAP KPI automation and Power BI dashboards.</p>
+        <div class="chips"><span class="chip">scikit-learn</span><span class="chip">Streamlit</span><span class="chip">Flask</span><span class="chip">Power BI</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><div class="label">02 / Career log</div><a class="ulink" href="/experience/">All experience →</a></div>
+    <div class="rows">
+      {experience.map((e) => (
+        <a class="row reveal" href={`/experience/${e.slug}/`}>
+          <span class="when">{e.whenShort}</span>
+          <span style="font-size:17px"><strong style="font-weight:600">{e.company}</strong><span class="muted"> · {e.role}</span></span>
+          <span class="go">Read →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><div class="label">03 / Stack · hover a tool</div><a class="ulink" href="/about/#stack">How I use them →</a></div>
+    <ToolStack />
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><div class="label">04 / Beyond engineering</div><a class="ulink" href="/about/#beyond">More about me →</a></div>
+    <div class="grid g4">
+      <figure class="reveal"><div class="photo" style="aspect-ratio:4/5"><img src="/img/football-action.jpg" alt="Bhuman playing football" loading="lazy" /></div><figcaption>Football · on the ball</figcaption></figure>
+      <figure class="reveal" data-delay="80"><div class="photo" style="aspect-ratio:4/5"><img src="/img/football-ssfl-winners.jpg" alt="Bhuman with the SSFL Cup 2026 winners trophy" loading="lazy" /></div><figcaption>SSFL Cup 2026 · winners</figcaption></figure>
+      <figure class="reveal" data-delay="160"><div class="photo" style="aspect-ratio:4/5"><img src="/img/cricket-team.jpg" alt="Cricket team photo" loading="lazy" /></div><figcaption>Cricket · with the team</figcaption></figure>
+      <figure class="reveal" data-delay="240"><div class="photo" style="aspect-ratio:4/5"><img src="/img/badminton-smash.jpg" alt="Bhuman playing a badminton smash" loading="lazy" /></div><figcaption>Badminton · jump smash</figcaption></figure>
+    </div>
+    <p class="muted" style="margin-top:20px;font-size:15px">Off screen I play football, cricket and badminton. Team sport taught me most of what I know about working in cross-functional teams.</p>
+  </section>
+</Base>
+
+<style>
+  .hero { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; padding-top: 72px; padding-bottom: 56px; }
+  .hero-text { flex: 999 1 540px; min-width: 0; }
+  .status { display: inline-flex; align-items: center; gap: 10px; font: 12px var(--mono); letter-spacing: .1em; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px; }
+  .hero h1 { font-size: clamp(48px, 8vw, 76px); line-height: 1; letter-spacing: -0.045em; font-weight: 650; margin: 24px 0 22px; }
+  .tagline { font-size: clamp(22px, 3vw, 31px); line-height: 1.25; letter-spacing: -0.02em; max-width: 640px; min-height: 2.5em; }
+  .intro { font-size: 16px; line-height: 1.65; margin-top: 18px; max-width: 580px; }
+  .intro strong { color: var(--ink); font-weight: 600; }
+  .portrait { flex: 1 1 280px; max-width: 330px; border-radius: 6px; overflow: hidden; }
+  .portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(1); transition: transform .8s var(--ease); }
+  .portrait:hover img { transform: scale(1.03); }
+  .trace { padding: 20px 24px; }
+  .trace .node { font-size: 12px; padding: 7px 10px; min-height: 0; }
+</style>
+
+<script define:vars={{ phrases: profile.phrases }}>
+  const el = document.getElementById('phrase');
+  let i = 0;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => {
+      el.classList.add('out');
+      setTimeout(() => { i = (i + 1) % phrases.length; el.textContent = phrases[i]; el.classList.remove('out'); }, 350);
+    }, 2800);
+  }
+</script>

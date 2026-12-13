@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Workflow from '../../components/Workflow.astro';
+const flow = [{ name: 'Product data pipeline', stack: 'Excel · SQL · Power BI · web research', stages: [
+  ['Raw catalogue', 'Large product datasets arrive with gaps, duplicates and inconsistent attributes.'],
+  ['Enrich', 'Missing attributes are filled from manufacturer websites and databases.'],
+  ['Standardise', 'Units, names and categories are brought to one standard so products can be compared.'],
+  ['Quality checks', 'Rule-based checks in Excel and SQL catch errors before data goes out.'],
+  ['Profile + report', 'Power BI profiling and trend reports flag anomalies for category managers.'],
+] }];
+---
+<Base title="eClerx Services" section="Experience">
+  <PageHead crumbs={[{ label: 'Experience', href: '/experience/' }, { label: 'eClerx Services' }]} label="Experience / 02 · Jan 2025 - Feb 2026 · Mumbai · Remote" title="eClerx Services" lead="Analyst, Data Analytics. Turning <span class='accent'>large, messy product datasets</span> into reliable, analysis-ready data and reports." />
+
+  <section class="wrap" style="margin-top:48px">
+    <div class="stats">
+      <div class="stat reveal"><b>1 yr+</b><span>professional data analytics</span></div>
+      <div class="stat reveal" data-delay="70"><b>3</b><span>domains: electrical, mechanical, electronics</span></div>
+      <div class="stat reveal" data-delay="140"><b>Power BI</b><span>profiling and anomaly reports</span></div>
+      <div class="stat reveal" data-delay="210"><b>Excel + SQL</b><span>quality checks and corrections</span></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="label" style="margin-bottom:24px">01 / What I did</div>
+    <div class="grid g2">
+      <div class="card lift reveal" style="padding:24px"><div class="mono accent" style="font-size:12px">ENRICHMENT</div><h3 style="font-size:19px;margin:10px 0 8px">Filling the gaps</h3><p class="muted" style="font-size:15px">Enriched, standardised and categorised large product datasets using manufacturer websites and databases.</p></div>
+      <div class="card lift reveal" data-delay="80" style="padding:24px"><div class="mono accent" style="font-size:12px">DATA QUALITY</div><h3 style="font-size:19px;margin:10px 0 8px">Catching errors early</h3><p class="muted" style="font-size:15px">Ran data quality checks and corrections in Excel and SQL so downstream teams could trust the data.</p></div>
+      <div class="card lift reveal" style="padding:24px"><div class="mono accent" style="font-size:12px">REPORTING</div><h3 style="font-size:19px;margin:10px 0 8px">Making problems visible</h3><p class="muted" style="font-size:15px">Built Power BI and Excel data-profiling and trend reports that surfaced anomalies and quality issues.</p></div>
+      <div class="card lift reveal" data-delay="80" style="padding:24px"><div class="mono accent" style="font-size:12px">ADVISORY</div><h3 style="font-size:19px;margin:10px 0 8px">Working with category managers</h3><p class="muted" style="font-size:15px">Enhanced technical specifications and advised category managers on product data optimisation.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><div class="label">02 / How the work flowed · click a stage</div><span class="mono muted" style="font-size:11px">Conceptual. No client data.</span></div>
+    <Workflow flows={flow} id="ex-flow" />
+  </section>
+
+  <section class="wrap section">
+    <div class="label" style="margin-bottom:24px">03 / Why it matters for AI</div>
+    <div class="prose reveal"><p>eClerx is where I learned that most AI problems are data problems first. Every agent I build now starts with the same questions I asked there: where does this data come from, how do we know it is right, and how will we notice when it is not.</p></div>
+  </section>
+
+  <section class="wrap" style="margin-top:72px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);padding-top:24px">
+    <a class="ulink" href="/experience/mercedes-benz/">← Mercedes-Benz India</a>
+    <a class="ulink" href="/experience/implenia/">Next: Implenia India →</a>
+  </section>
+</Base>

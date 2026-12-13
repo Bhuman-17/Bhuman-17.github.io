@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+---
+<Base title="Mercedes-Benz India internship" section="Experience">
+  <PageHead crumbs={[{ label: 'Experience', href: '/experience/' }, { label: 'Mercedes-Benz internship' }]} label="Experience / 04 · Feb 2023 - May 2023 · Chakan · On-site" title="Mercedes-Benz India" lead="Intern, Assembly. My first look at <span class='accent'>world-class manufacturing</span> on the Maybach, S-Class, EQS and E-Class lines." />
+  <section class="wrap section" style="padding-top:48px">
+    <div class="grid g2" style="align-items:start">
+      <div class="prose reveal">
+        <div class="label" style="margin-bottom:20px">01 / The work</div>
+        <p>I analysed assembly processes for tracking rectification and fitment activities on luxury models, and helped improve FSOK through fault analysis, reporting and cross-functional collaboration in Excel.</p>
+        <p>Improvements were shared with shop-floor teams through inline meetings and Single Point Lessons: one page, one problem, one fix. I still write documentation that way.</p>
+        <div class="chips" style="margin-top:20px"><span class="chip">Process analysis</span><span class="chip">Fault analysis</span><span class="chip">FSOK</span><span class="chip">Single Point Lessons</span><span class="chip">Excel</span></div>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px">
+        <figure class="reveal"><div class="photo" style="aspect-ratio:3/4"><img src="/img/mercedes-sclass.jpg" alt="Bhuman with a Mercedes-Benz S-Class" loading="lazy" /></div><figcaption>With the S-Class</figcaption></figure>
+        <figure class="reveal" data-delay="80"><div class="photo" style="aspect-ratio:3/4"><img src="/img/mercedes-plant.jpg" alt="Mercedes-Benz India plant building" loading="lazy" /></div><figcaption>Mercedes-Benz India, Chakan</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section">
+    <div class="grid g2" style="align-items:center">
+      <div class="reveal">
+        <div class="label">Recognition</div>
+        <h3 style="font-size:26px;margin:12px 0 10px">Certificate of Appreciation</h3>
+        <p class="muted">Awarded by Mercedes-Benz India at the end of the internship.</p>
+      </div>
+      <figure class="reveal" data-delay="80"><div class="photo" style="aspect-ratio:3/4;max-width:340px"><img src="/img/cert-mercedes-appreciation.jpg" alt="Mercedes-Benz India certificate of appreciation" loading="lazy" style="filter:none" /></div></figure>
+    </div>
+  </section>
+  <section class="wrap" style="margin-top:72px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);padding-top:24px">
+    <a class="ulink" href="/experience/implenia/">← Implenia India</a>
+    <a class="ulink" href="/experience/mercedes-benz/">Mercedes-Benz India, today →</a>
+  </section>
+</Base>

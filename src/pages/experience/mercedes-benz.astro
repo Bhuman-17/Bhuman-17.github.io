@@ -1,0 +1,102 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Workflow from '../../components/Workflow.astro';
+import { mercedesAreas, mercedesFlows } from '../../data/site.js';
+---
+<Base title="Mercedes-Benz India" section="Experience">
+  <PageHead crumbs={[{ label: 'Experience', href: '/experience/' }, { label: 'Mercedes-Benz India' }]} label="Experience / 01 · Feb 2026 - Present · Pune · Hybrid" title="Mercedes-Benz India" lead="Graduate Engineer Trainee, AI &amp; Automation. Bringing <span class='accent'>AI agents, intelligent automation and ML forecasting</span> into the daily work of seven departments." />
+
+  <section class="wrap" style="margin-top:40px">
+    <div class="hero-photos">
+      <figure class="reveal"><div class="photo" style="aspect-ratio:4/5"><img src="/img/glc-plant.jpg" alt="Bhuman with the Electric GLC at the Mercedes-Benz India plant" style="object-position:center 65%" /></div><figcaption>Mercedes-Benz India plant, Chakan</figcaption></figure>
+      <figure class="reveal" data-delay="100"><div class="photo" style="aspect-ratio:4/5"><img src="/img/glc-launch.jpg" alt="Bhuman at the launch of the Electric GLC" style="object-position:center 60%" /></div><figcaption>Launch of the all-new Electric GLC</figcaption></figure>
+      <figure class="reveal" data-delay="200"><div class="photo" style="aspect-ratio:4/5"><img src="/img/spot-star-award.jpg" alt="Bhuman receiving the Spot Star Award" style="object-position:center 30%" /></div><figcaption>Receiving the Spot Star Award</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap" style="margin-top:48px">
+    <div class="stats">
+      <div class="stat reveal"><b>17</b><span>AI agent &amp; automation initiatives</span></div>
+      <div class="stat reveal" data-delay="70"><b>7</b><span>departments</span></div>
+      <div class="stat reveal" data-delay="140"><b>88.1%</b><span>sales forecast accuracy, 7 to 13 months</span></div>
+      <div class="stat reveal" data-delay="210"><b>94.4%</b><span>cash-flow accuracy, monthly totals</span></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="label" style="margin-bottom:24px">01 / Where I work</div>
+    <div class="grid g4" style="gap:16px">
+      {mercedesAreas.map((a, i) => (
+        <div class="card lift reveal" data-delay={i * 50} style="padding:20px">
+          <div class="mono accent" style="font-size:11px;letter-spacing:.08em">{a.dept.toUpperCase()}</div>
+          <div style="font-size:15px;line-height:1.5;margin-top:10px">{a.work}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><div class="label">02 / Selected workflows · click a stage</div><span class="mono muted" style="font-size:11px">Conceptual diagrams. No internal data, screens or rules.</span></div>
+    <Workflow flows={mercedesFlows} id="mb-flows" />
+  </section>
+
+  <section class="wrap section">
+    <div class="label" style="margin-bottom:24px">03 / ML forecasting · backtested</div>
+    <div class="grid g2">
+      <article class="card lift reveal" style="padding:24px">
+        <h3 style="font-size:20px">Sales forecasting</h3>
+        <p class="muted" style="margin:8px 0 0;font-size:14px;line-height:1.6">Monthly vehicle volumes from historical sales, stock availability, CBU arrivals, new model launches, order intake, leads and festive seasons.</p>
+        <dl class="spec" style="grid-template-columns:1fr auto">
+          <dt>1 to 3 months</dt><dd>84.7% · WAPE 15.3%</dd>
+          <dt>4 to 6 months</dt><dd>86.5% · WAPE 13.5%</dd>
+          <dt>7 to 13 months</dt><dd class="accent">88.1% · WAPE 11.9%</dd>
+        </dl>
+      </article>
+      <article class="card lift reveal" data-delay="80" style="padding:24px">
+        <h3 style="font-size:20px">Cash-flow forecasting</h3>
+        <p class="muted" style="margin:8px 0 0;font-size:14px;line-height:1.6">Daily cash flow on Azure Databricks with an ExtraTrees model, backtested over eight months.</p>
+        <dl class="spec" style="grid-template-columns:1fr auto">
+          <dt>Monthly totals</dt><dd class="accent">94.4% · error 5.65%</dd>
+          <dt>Daily</dt><dd>76.7% · WAPE 23.3%</dd>
+          <dt>R²</dt><dd>0.83</dd>
+        </dl>
+      </article>
+    </div>
+    <p class="mono muted" style="margin-top:12px;font-size:11px">Accuracy = 100 minus WAPE on historical backtests.</p>
+  </section>
+
+  <section class="wrap section">
+    <div class="label" style="margin-bottom:24px">04 / Also delivered</div>
+    <div class="rows">
+      <div class="row reveal" style="grid-template-columns:200px minmax(0,1fr)"><span class="when">SharePoint</span><span><strong style="font-weight:600">IT Support Connect.</strong> <span class="muted">A legacy support site rebuilt as a self-service hub: tickets, IT shop, app launcher and guides.</span></span></div>
+      <div class="row reveal" style="grid-template-columns:200px minmax(0,1fr)"><span class="when">Web app</span><span><strong style="font-weight:600">Proforma Quotation.</strong> <span class="muted">A quotation web app for Sales, hosted on GitHub Pages.</span></span></div>
+      <div class="row reveal" style="grid-template-columns:200px minmax(0,1fr)"><span class="when">IT operations</span><span><strong style="font-weight:600">SA, PR, PO and invoice cycle.</strong> <span class="muted">End-to-end ownership for IT Sales and Marketing, with stakeholders in Germany.</span></span></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="label" style="margin-bottom:24px">05 / The team</div>
+    <figure class="reveal"><div class="photo" style="aspect-ratio:16/8"><img src="/img/mercedes-team.jpg" alt="Bhuman with the Mercedes-Benz India team and trophy" loading="lazy" /></div><figcaption>With the team at Mercedes-Benz India</figcaption></figure>
+  </section>
+
+  <section class="wrap section">
+    <div class="grid g2" style="align-items:center">
+      <figure class="reveal"><div class="photo" style="aspect-ratio:1/1;max-width:420px"><img src="/img/spot-star-card.jpg" alt="Spot Star Award card" /></div></figure>
+      <div class="reveal" data-delay="100">
+        <div class="label">Recognition</div>
+        <h3 style="font-size:28px;margin:12px 0 10px">Spot Star Award, 2026</h3>
+        <p class="muted" style="font-size:16px">“You are spotted doing a great job!” Peer recognition at Mercedes-Benz India, signed and handed over at my desk.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="margin-top:72px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);padding-top:24px">
+    <a class="ulink" href="/experience/">← All experience</a>
+    <a class="ulink" href="/experience/eclerx/">Next: eClerx Services →</a>
+  </section>
+</Base>
+<style>
+  .hero-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  @media (max-width: 720px) { .hero-photos { grid-template-columns: 1fr 1fr; } .hero-photos figure:last-child { display: none; } }
+</style>

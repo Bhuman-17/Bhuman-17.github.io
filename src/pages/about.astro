@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ToolStack from '../components/ToolStack.astro';
+import { sports } from '../data/site.js';
+const journey = [
+  { when: '2020 - 2024', what: 'B.E. Electronics & Telecommunication', where: 'D. Y. Patil College of Engineering, Akurdi · CGPA 9.11', text: 'An engineering foundation in signals, systems and problem solving.' },
+  { when: '2023', what: 'Intern, Mercedes-Benz India', where: 'Assembly · Chakan', text: 'First taste of world-class manufacturing: fault analysis, FSOK and Single Point Lessons on luxury car lines.' },
+  { when: '2023 - 2024', what: 'Project Intern, Implenia India', where: 'Operations analytics · Chakan', text: 'Power BI dashboards for laser cutting that turned into a published research paper.' },
+  { when: '2025', what: 'Analyst, eClerx Services', where: 'Data analytics · Remote', text: 'Professional data work at scale: enrichment, quality, profiling and BI reporting.' },
+  { when: '2025', what: 'IBM and TUM certifications', where: 'Python, ML, data analysis, generative AI', text: 'Formalised the data science and generative AI foundations.' },
+  { when: '2026', what: 'Graduate Engineer Trainee, AI & Automation', where: 'Mercedes-Benz India · Pune', text: '17 AI agent and automation initiatives across 7 departments.' },
+  { when: '2026', what: 'NIIT, Building Agentic AI Systems', where: '300 hours · Excellent', text: 'Multi-agent systems, RAG, guardrails, LLMOps. Capstone: FinDoc.' },
+];
+---
+<Base title="About" section="About">
+  <PageHead label="About" title="From engineering to agentic AI." lead="I'm Bhuman, an AI engineer in Pune. I like problems where a business process, messy data and a language model all meet." />
+
+  <section class="wrap section" style="padding-top:64px">
+    <div class="about-grid">
+      <div class="prose reveal">
+        <div class="label" style="margin-bottom:20px">01 / My story</div>
+        <p>I trained as an electronics and telecommunication engineer, and my first internships were on factory floors: assembly lines at Mercedes-Benz India and laser cutting at Implenia. That is where I learned that the best technology is the one people actually use on a Monday morning.</p>
+        <p>At eClerx I worked with large product datasets every day, which made me care about data quality before anything else. Then I moved into AI: first machine learning, then generative AI, and now agentic systems where several models, tools and humans work together.</p>
+        <p>Today I build AI agents and automation at Mercedes-Benz India, and in my own time I build products like FinDoc and AIm to push further: evaluation, guardrails, observability and honest metrics.</p>
+        <p class="muted mono" style="font-size:13px">Learn · Upskill · Elevate</p>
+      </div>
+      <figure class="reveal" data-delay="120">
+        <div class="photo" style="aspect-ratio:3/4"><img src="/img/glc-plant.jpg" alt="Bhuman with the Electric GLC at Mercedes-Benz India, Chakan" style="object-position:center 60%" /></div><figcaption>With the Electric GLC · Mercedes-Benz India, Chakan</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="label" style="margin-bottom:24px">02 / Timeline</div>
+    <div class="rows">
+      {journey.map((j) => (
+        <div class="row reveal" style="grid-template-columns:130px minmax(0,1fr)">
+          <span class="when">{j.when}</span>
+          <div><strong style="font-weight:600;font-size:17px">{j.what}</strong><div class="mono muted" style="font-size:12px;margin-top:2px">{j.where}</div><p class="muted" style="font-size:15px;margin-top:6px">{j.text}</p></div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section" id="stack">
+    <div class="section-head"><div class="label">03 / How I use my stack</div><span class="mono muted" style="font-size:12px">Hover or tab through a tool</span></div>
+    <ToolStack />
+  </section>
+
+  <section class="wrap section">
+    <div class="label" style="margin-bottom:24px">04 / How I work</div>
+    <div class="grid g3">
+      <div class="card lift reveal" style="padding:24px"><div class="mono accent" style="font-size:12px">01</div><h3 style="font-size:19px;margin:10px 0 8px">Numbers come from code</h3><p class="muted" style="font-size:15px">Models reason and write. Arithmetic, dates and budgets come from tested Python or SQL, never from a guess.</p></div>
+      <div class="card lift reveal" style="padding:24px" data-delay="80"><div class="mono accent" style="font-size:12px">02</div><h3 style="font-size:19px;margin:10px 0 8px">Measure before shipping</h3><p class="muted" style="font-size:15px">Every agent gets targets, eval datasets and traces. I publish the misses with the fix plan, not just the wins.</p></div>
+      <div class="card lift reveal" style="padding:24px" data-delay="160"><div class="mono accent" style="font-size:12px">03</div><h3 style="font-size:19px;margin:10px 0 8px">Humans stay in charge</h3><p class="muted" style="font-size:15px">Risky actions go to a person. Nothing reaches a calendar, a payment or a decision without approval.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="beyond">
+    <div class="section-head"><div class="label">05 / Beyond work</div><span class="mono muted" style="font-size:12px">Football · Cricket · Badminton</span></div>
+    <div class="beyond">
+      <figure class="reveal wide"><div class="photo" style="aspect-ratio:16/10"><img src="/img/football-action.jpg" alt="Bhuman playing football" loading="lazy" /></div><figcaption>On the ball. Football is my first love; I play most weekends.</figcaption></figure>
+      <div class="card reveal" data-delay="100" style="padding:24px;display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <div class="label" style="font-size:11px">Off screen</div>
+          <ul class="sports">
+            <li><span>Football</span><span class="mono muted">Tournament winner, 3 cups</span></li>
+            <li><span>Cricket</span><span class="mono muted">Company team</span></li>
+            <li><span>Badminton</span><span class="mono muted">Weekend regular</span></li>
+            <li><span>Music</span><span class="mono muted">Always on while building</span></li>
+          </ul>
+        </div>
+        <p class="muted" style="font-size:14px;margin-top:20px">Team sport is where I learned to read a situation fast, play a role and trust the people around me. It is also how I work.</p>
+      </div>
+    </div>
+    <div class="grid g4" style="margin-top:24px">
+      {sports.map((s, i) => (
+        <figure class="reveal" data-delay={i * 70}><div class="photo" style="aspect-ratio:3/4"><img src={s.image} alt={s.title} loading="lazy" /></div><figcaption><span style="color:var(--ink)">{s.title}</span><br />{s.org}</figcaption></figure>
+      ))}
+    </div>
+    <div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;margin-top:24px">
+      <figure class="reveal"><div class="photo" style="height:100%;min-height:320px"><img src="/img/cricket-team.jpg" alt="Cricket team photo" loading="lazy" /></div><figcaption>Cricket · with the team</figcaption></figure>
+      <figure class="reveal" data-delay="80"><div class="photo" style="aspect-ratio:9/16"><img src="/img/badminton-set.jpg" alt="Bhuman playing badminton" loading="lazy" /></div><figcaption>Badminton · on court</figcaption></figure>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .about-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+  @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
+  .beyond { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; }
+  @media (max-width: 860px) { .beyond { grid-template-columns: 1fr; } }
+  .sports { list-style: none; padding: 0; margin: 16px 0 0; }
+  .sports li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .sports li span:last-child { font-size: 12px; text-align: right; }
+</style>

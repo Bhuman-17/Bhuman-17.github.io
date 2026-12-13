@@ -1,0 +1,45 @@
+---
+// Interactive conceptual workflow diagrams. flows: [{name, stack, stages: [[label, text], ...]}]
+const { flows, id = 'wf' } = Astro.props;
+---
+<div class="workflow" id={id}>
+  {flows.length > 1 && (
+    <div class="tabs" role="tablist">
+      {flows.map((f, i) => <button class={`tab ${i === 0 ? 'on' : ''}`} role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-flow={i}>{f.name}</button>)}
+    </div>
+  )}
+  {flows.map((f, i) => (
+    <div class="card" data-panel={i} style={`margin-top:20px;padding:28px;${i === 0 ? '' : 'display:none'}`}>
+      <div class="flow">
+        {f.stages.map((s, j) => (
+          <>
+            <button class={`node ${j === 0 ? 'on' : ''}`} data-stage={j} data-label={s[0]} data-text={s[1]}>{s[0]}</button>
+            {j < f.stages.length - 1 && <div class="wire" aria-hidden="true"></div>}
+          </>
+        ))}
+      </div>
+      <div style="margin-top:24px;padding-top:20px;border-top:1px dashed var(--line);display:flex;gap:24px;flex-wrap:wrap">
+        <div class="mono accent" style="font-size:12px;min-width:160px" data-out-label>1 / {f.stages.length} · {f.stages[0][0].toUpperCase()}</div>
+        <div style="font-size:15px;line-height:1.6;flex:1 1 380px;min-width:0" data-out-text>{f.stages[0][1]}</div>
+      </div>
+      <div class="mono muted" style="margin-top:16px;font-size:12px">BUILT WITH · {f.stack}</div>
+    </div>
+  ))}
+</div>
+<script is:inline>
+  document.querySelectorAll('.workflow').forEach((w) => {
+    w.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
+      w.querySelectorAll('.tab').forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-selected', 'false'); });
+      t.classList.add('on'); t.setAttribute('aria-selected', 'true');
+      w.querySelectorAll('[data-panel]').forEach((p) => (p.style.display = p.dataset.panel === t.dataset.flow ? '' : 'none'));
+    }));
+    w.querySelectorAll('[data-panel]').forEach((p) => {
+      const nodes = [...p.querySelectorAll('.node')];
+      nodes.forEach((n, j) => n.addEventListener('click', () => {
+        nodes.forEach((x) => x.classList.remove('on')); n.classList.add('on');
+        p.querySelector('[data-out-label]').textContent = `${j + 1} / ${nodes.length} · ${n.dataset.label.toUpperCase()}`;
+        p.querySelector('[data-out-text]').textContent = n.dataset.text;
+      }));
+    });
+  });
+</script>

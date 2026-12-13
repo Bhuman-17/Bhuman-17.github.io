@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { paper } from '../../data/site.js';
+---
+<Base title="Implenia India" section="Experience">
+  <PageHead crumbs={[{ label: 'Experience', href: '/experience/' }, { label: 'Implenia India' }]} label="Experience / 03 · Sep 2023 - May 2024 · Chakan · On-site" title="Implenia India" lead="Project Intern. Power BI dashboards for <span class='accent'>laser-cutting efficiency and material utilisation</span> that turned into a published research paper." />
+  <section class="wrap section" style="padding-top:48px">
+    <div class="grid g2" style="align-items:start">
+      <div class="prose reveal">
+        <div class="label" style="margin-bottom:20px">01 / The work</div>
+        <p>On the shop floor, every sheet of metal that is cut badly is money lost. I tracked laser-cutting efficiency and material utilisation, and built Power BI dashboards so the team could see where material was wasted.</p>
+        <p>I used Excel for deeper analysis with pivot tables and reports, and looked at trends to find practical improvements. The splitting technique we studied became my research paper.</p>
+        <div class="chips" style="margin-top:20px"><span class="chip">Power BI</span><span class="chip">Excel</span><span class="chip">KPI tracking</span><span class="chip">Operations analytics</span></div>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px">
+        <figure class="reveal"><div class="photo" style="aspect-ratio:3/4"><img src="/img/implenia-parts.jpg" alt="Laser-cut parts on the shop floor" loading="lazy" /></div><figcaption>Laser-cut parts</figcaption></figure>
+        <figure class="reveal" data-delay="80"><div class="photo" style="aspect-ratio:3/4"><img src="/img/implenia-shopfloor.jpg" alt="Implenia shop floor" loading="lazy" /></div><figcaption>On the shop floor</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section">
+    <div class="card reveal" style="padding:28px;display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:28px;align-items:center">
+      <div>
+        <div class="label">Research publication</div>
+        <h3 style="font-size:22px;margin:12px 0 8px;line-height:1.3">{paper.title}</h3>
+        <p class="muted" style="font-size:14px">{paper.journal} · {paper.issue}</p>
+        <a class="ulink accent" href="/credentials/#research" style="display:inline-block;margin-top:14px;font-size:14px">See the certificate →</a>
+      </div>
+      <div class="photo" style="aspect-ratio:3/4"><img src={paper.image} alt="IJIRCCE certificate of publication" loading="lazy" /></div>
+    </div>
+  </section>
+  <section class="wrap" style="margin-top:72px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);padding-top:24px">
+    <a class="ulink" href="/experience/eclerx/">← eClerx Services</a>
+    <a class="ulink" href="/experience/mercedes-benz-internship/">Next: Mercedes-Benz internship →</a>
+  </section>
+</Base>

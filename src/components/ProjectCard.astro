@@ -1,0 +1,27 @@
+---
+const { p } = Astro.props;
+---
+<article class="card lift reveal" data-cat={p.cat} data-text={`${p.name} ${p.tagline} ${p.desc} ${p.stack.join(' ')}`.toLowerCase()}>
+  {p.image && (
+    <a href={p.links.case} class="media" aria-label={`${p.name} case study`}><img src={p.image} alt={`${p.name} screenshot`} loading="lazy" /></a>
+  )}
+  <div class="body">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+      <h3 style="font-size:21px"><a href={p.links.case}>{p.name}</a></h3>
+      {p.live ? <span class="pill live"><span class="dot"></span>LIVE</span> : <span class="pill">{p.cat === 'analytics' ? 'ANALYTICS' : p.cat === 'enterprise' ? 'ENTERPRISE' : p.cat === 'ml' ? 'ML' : 'AI'}</span>}
+    </div>
+    <p class="muted" style="margin:8px 0 0;font-size:15px;line-height:1.55">{p.desc}</p>
+    {p.spec && (
+      <dl class="spec">
+        {Object.entries(p.spec).map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+        <dt>Stack</dt><dd>{p.stack.join(' · ')}</dd>
+      </dl>
+    )}
+    {!p.spec && <div class="chips" style="margin-top:16px">{p.stack.map((s) => <span class="chip">{s}</span>)}</div>}
+    <div class="links">
+      <a class="ulink" href={p.links.case}>Details →</a>
+      {p.links.live && <a class="ulink" href={p.links.live} target="_blank" rel="noopener">Live app ↗</a>}
+      {p.links.code && <a class="ulink" href={p.links.code} target="_blank" rel="noopener">GitHub ↗</a>}
+    </div>
+  </div>
+</article>

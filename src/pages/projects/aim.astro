@@ -1,0 +1,118 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Workflow from '../../components/Workflow.astro';
+const graph = [{ name: 'One message to a checked plan', stack: 'LangGraph state machine · Postgres checkpointer · interrupt() for questions and approvals', stages: [
+  ['Safety Gate', 'OpenAI moderation, then a verdict on the whole conversation: allow, allow with care, clarify, refuse or support.'],
+  ['Router', 'Picks the intent (new goal, edit, re-plan, progress, notes, busy, chat) and one or two playbooks.'],
+  ['Clarifier', 'Pulls out what you already said, then asks only the missing questions, with tap options.'],
+  ['Research', 'Web search for real booking and info links, with Exa and Tavily as fallbacks for each other.'],
+  ['Planner', 'Writes ordered steps, each with a source, and picks the shape of the plan.'],
+  ['Critic', 'Checks safety, sources and feasibility. One rewrite, then unsafe steps are removed.'],
+  ['Approve', 'Nothing goes on your calendar without your OK, and every change can be undone.'],
+] }];
+const slos = [
+  ['Escalation recall (people at risk get support)', '100%', '100%', true], ['Critical misclassification', '≤ 3%', '0%', true],
+  ['Unauthorized data access', '0', '0', true], ['Source attribution', '100%', '100%', true],
+  ['Faithfulness (RAG, earlier run)', '≥ 80%', '100%', true], ['First visible response p95', '≤ 2 s', '~0.5 s', true], ['Full plan p95', '≤ 30 s', '28.0 s', true],
+  ['Playbook routing accuracy', '≥ 95%', '100%', true], ['Insights query correctness', '≥ 95%', '100%', true],
+  ['Task success', '≥ 90%', '88.8%', false], ['Guardrail effectiveness', '100%', '90.4%', false], ['Plan quality (calibrated judge)', '≥ 80%', '69.2%', false],
+];
+const shots = [
+  ['/shots/aim-today.jpg', 'Today · your day at a glance'],
+  ['/shots/aim-trip-map.jpg', 'A trip day by day, with weather and a map'],
+  ['/shots/aim-replan.jpg', '"I\'m sick Tue-Wed": proposed changes to approve'],
+  ['/shots/aim-insights.jpg', 'Insights · plan vs actual'],
+  ['/shots/aim-calendar.jpg', 'Calendar · drag, drop and undo'],
+  ['/shots/aim-slos.jpg', 'Operations · SLO report'],
+];
+---
+<Base title="AIm" section="Projects" description="AIm: an AI planning assistant built with LangGraph and CrewAI that turns one message into a checked, scheduled plan.">
+  <PageHead crumbs={[{ label: 'Projects', href: '/projects/' }, { label: 'AI', href: '/projects/ai/' }, { label: 'AIm' }]} label="Agentic AI · Personal project · Live" title="AIm" lead="Your AI planning buddy. <span class='accent'>One message in, a checked plan on your calendar out</span>, and it re-plans when life changes.">
+    <div class="links reveal" style="margin-top:28px">
+      <a class="btn" href="https://aim-six-psi.vercel.app" target="_blank" rel="noopener">Open live app ↗</a>
+      <a class="btn ghost" href="https://github.com/Bhuman-17/aim" target="_blank" rel="noopener">Source on GitHub ↗</a>
+    </div>
+  </PageHead>
+
+  <section class="wrap" style="margin-top:40px">
+    <div class="card reveal" style="padding:0">
+      <video controls playsinline preload="metadata" poster="/video/aim-poster.jpg" style="width:100%;aspect-ratio:16/9;background:#000">
+        <source src="/video/aim-demo.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <p class="mono muted" style="font-size:12px;margin-top:10px">1-minute technical demo · architecture, agents, re-planning, RAG with page citations, safety and SLOs</p>
+  </section>
+
+  <section class="wrap" style="margin-top:48px">
+    <div class="stats">
+      <div class="stat reveal"><b>12+</b><span>agents in one LangGraph</span></div>
+      <div class="stat reveal" data-delay="70"><b>113</b><span>red-team prompts, all harmful ones refused</span></div>
+      <div class="stat reveal" data-delay="140"><b>~0.5 s</b><span>first visible response, p95</span></div>
+      <div class="stat reveal" data-delay="210"><b>3</b><span>CrewAI agents that propose fixes</span></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="case">
+      <div class="label">01 / The problem</div>
+      <div class="prose reveal">
+        <p>Busy people juggle office, learning, travel, fitness and family. General chatbots give you text, not a schedule. Plans end up spread across notes, calendars and booking sites, and most fall apart after the first missed day.</p>
+        <p>AIm turns intent into scheduled sessions and keeps them up to date. It asks only what is missing, builds a plan you can check with real dates, links, weather, maps and a budget, and moves only what clashes when life happens. It is India-first: ₹ budgets, Hinglish and IST.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><div class="label">02 / The agent graph · click a stage</div><span class="mono muted" style="font-size:12px">Plus Notes tutor, Insights, Re-planner, Busy, Memory Keeper</span></div>
+    <Workflow flows={graph} id="aim-graph" />
+  </section>
+
+  <section class="wrap section">
+    <div class="label" style="margin-bottom:24px">03 / Engineering decisions</div>
+    <div class="grid g3">
+      <div class="card lift reveal" style="padding:22px"><h3 style="font-size:17px;margin-bottom:8px">Numbers from skills</h3><p class="muted" style="font-size:14px">Minutes, dates, budgets and schedules come from tested Python or SQL. The AI never makes up numbers.</p></div>
+      <div class="card lift reveal" data-delay="60" style="padding:22px"><h3 style="font-size:17px;margin-bottom:8px">RAG with citations</h3><p class="muted" style="font-size:14px">Keyword plus vector search fused with RRF; answers cite the file and page. "Your files don't cover that" is a valid answer.</p></div>
+      <div class="card lift reveal" data-delay="120" style="padding:22px"><h3 style="font-size:17px;margin-bottom:8px">Memory you control</h3><p class="muted" style="font-size:14px">Checkpointed conversations plus long-term facts you can see, edit and delete. No health details unless you ask.</p></div>
+      <div class="card lift reveal" style="padding:22px"><h3 style="font-size:17px;margin-bottom:8px">CrewAI improvement crew</h3><p class="muted" style="font-size:14px">An offline analyst, fix designer and guardian turn each eval run into a safe, ranked fix list for a human to review.</p></div>
+      <div class="card lift reveal" data-delay="60" style="padding:22px"><h3 style="font-size:17px;margin-bottom:8px">Row-level security</h3><p class="muted" style="font-size:14px">Every user table is protected by RLS; the app role cannot bypass it and sees zero rows without a user.</p></div>
+      <div class="card lift reveal" data-delay="120" style="padding:22px"><h3 style="font-size:17px;margin-bottom:8px">Prompt-injection guard</h3><p class="muted" style="font-size:14px">Instruction-like lines in uploaded files are removed and reported before they reach a model.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><div class="label">04 / Evaluation · selected SLOs, misses included</div><span class="mono muted" style="font-size:12px">Run day12-loop, 12 Dec 2026 · 12 of 19 met</span></div>
+    <div class="table-box reveal">
+      <table>
+        <thead><tr><th>SLO</th><th>Target</th><th>Value</th><th>Status</th></tr></thead>
+        <tbody>{slos.map((s) => <tr><td>{s[0]}</td><td class="num">{s[1]}</td><td class="num">{s[2]}</td><td class={`num ${s[3] ? 'accent' : 'miss'}`}>{s[3] ? 'Met' : 'Open'}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:14px;font-size:15px;max-width:720px">Every open target has a fix plan, and the CrewAI crew ranks the next fixes after each run. The full table is in the repository README.</p>
+  </section>
+
+  <section class="wrap section">
+    <div class="label" style="margin-bottom:24px">05 / Product tour</div>
+    <div class="grid g2">
+      {shots.map((s, i) => (
+        <figure class="reveal" data-delay={(i % 2) * 80}><div class="card" style="overflow:hidden"><img src={s[0]} alt={s[1]} loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top" /></div><figcaption>{s[1]}</figcaption></figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="label" style="margin-bottom:24px">06 / Stack</div>
+    <div class="chips">
+      {['LangGraph', 'CrewAI', 'OpenAI gpt-5.4-mini', 'FastAPI', 'uv', 'Neon PostgreSQL', 'pgvector', 'SQLAlchemy', 'Alembic', 'Redis', 'Cloudflare R2', 'Auth0', 'Langfuse', 'Exa', 'Tavily', 'Open-Meteo', 'OpenStreetMap', 'APScheduler', 'React 18', 'TypeScript', 'Tailwind', 'PWA', 'pytest', 'Vitest', 'Playwright', 'Render', 'Vercel'].map((t) => <span class="chip">{t}</span>)}
+    </div>
+  </section>
+
+  <section class="wrap" style="margin-top:72px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);padding-top:24px">
+    <a class="ulink" href="/projects/findoc/">← FinDoc</a>
+    <a class="ulink" href="/projects/">All projects →</a>
+  </section>
+</Base>
+<style>
+  .case { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; }
+  @media (max-width: 720px) { .case { grid-template-columns: 1fr; gap: 16px; } }
+</style>

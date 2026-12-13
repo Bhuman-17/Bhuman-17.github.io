@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects, categories } from '../../data/site.js';
+---
+<Base title="Projects" section="Projects">
+  <PageHead label="Projects" title="Things I've built." lead="Multi-agent AI products, machine learning models, Power BI dashboards and enterprise automation. Filter by type or search by tool." />
+  <section class="wrap" style="margin-top:40px">
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center">
+      <div class="tabs" role="tablist" aria-label="Filter projects">
+        {categories.map((c, i) => <button class={`tab ${i === 0 ? 'on' : ''}`} data-filter={c.id} role="tab" aria-selected={i === 0 ? 'true' : 'false'}>{c.label}</button>)}
+      </div>
+      <input id="q" type="search" placeholder="Search: LangGraph, Power BI, forecasting..." aria-label="Search projects" class="search" />
+    </div>
+    <div class="grid g2" id="list" style="margin-top:28px">
+      {projects.map((p) => <ProjectCard p={p} />)}
+    </div>
+    <p id="empty" class="muted" style="display:none;margin-top:24px">Nothing matches that search yet.</p>
+  </section>
+  <section class="wrap section">
+    <div class="label" style="margin-bottom:24px">Browse by area</div>
+    <div class="rows">
+      {categories.slice(1).map((c) => (
+        <a class="row reveal" href={c.page} style="grid-template-columns:minmax(0,1fr) auto"><span style="font-size:18px;font-weight:600">{c.label}</span><span class="go">Open →</span></a>
+      ))}
+      <a class="row reveal" href="/lab/" style="grid-template-columns:minmax(0,1fr) auto"><span style="font-size:18px;font-weight:600">Learning Lab <span class="muted" style="font-weight:400;font-size:15px">· every repository, synced from GitHub</span></span><span class="go">Open →</span></a>
+    </div>
+  </section>
+</Base>
+<style>
+  .search { min-height: 44px; min-width: min(100%, 320px); padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); font: 14px var(--sans); }
+  .search:focus { outline: none; border-color: var(--accent); }
+</style>
+<script is:inline>
+  (() => {
+    let cat = 'all';
+    const q = document.getElementById('q'), cards = [...document.querySelectorAll('#list .card')], empty = document.getElementById('empty');
+    const apply = () => {
+      const term = q.value.toLowerCase().trim(); let n = 0;
+      cards.forEach((c) => { const ok = (cat === 'all' || c.dataset.cat === cat) && (!term || c.dataset.text.includes(term)); c.style.display = ok ? '' : 'none'; if (ok) { n++; c.classList.add('in'); } });
+      empty.style.display = n ? 'none' : '';
+    };
+    document.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter]').forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-selected', 'false'); });
+      b.classList.add('on'); b.setAttribute('aria-selected', 'true'); cat = b.dataset.filter; apply();
+    }));
+    q.addEventListener('input', apply);
+  })();
+</script>

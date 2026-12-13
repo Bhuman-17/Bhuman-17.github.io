@@ -1,0 +1,32 @@
+---
+import { toolGroups } from '../data/site.js';
+const first = toolGroups[0].tools[0];
+---
+<div class="toolstack">
+  <div class="grid g4" style="gap:32px">
+    {toolGroups.map((g, gi) => (
+      <div class="reveal" data-delay={gi * 80}>
+        <div style="font-size:13px;font-weight:600;margin-bottom:12px">{g.name}</div>
+        <div class="chips">
+          {g.tools.map((t) => (
+            <span class="chip" tabindex="0" data-name={t.name} data-use={t.use}>
+              {t.icon && <img src={`/tools/${t.icon}.png`} alt="" class={t.mono ? 'mono-icon' : ''} />}{t.name}
+            </span>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="mono" style="margin-top:28px;border-top:1px dashed var(--line);padding-top:16px;font-size:13px;min-height:44px">
+    <span class="accent" data-tool-name>{first.name}</span> <span class="muted" data-tool-use>{first.use}</span>
+  </div>
+</div>
+<script is:inline>
+  document.querySelectorAll('.toolstack').forEach((box) => {
+    const n = box.querySelector('[data-tool-name]'), u = box.querySelector('[data-tool-use]');
+    box.querySelectorAll('.chip').forEach((c) => {
+      const show = () => { box.querySelectorAll('.chip.on').forEach((x) => x.classList.remove('on')); c.classList.add('on'); n.textContent = c.dataset.name; u.textContent = c.dataset.use; };
+      c.addEventListener('mouseenter', show); c.addEventListener('focus', show);
+    });
+  });
+</script>

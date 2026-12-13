@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile } from '../data/site.js';
+const items = [
+  { k: 'Email', v: profile.email, href: `mailto:${profile.email}` },
+  { k: 'Phone', v: profile.phone, href: `tel:${profile.phone.replace(/\s/g, '')}` },
+  { k: 'LinkedIn', v: 'linkedin.com/in/bhuman-wadekar-b0478a200', href: profile.linkedin },
+  { k: 'GitHub', v: 'github.com/Bhuman-17', href: profile.github },
+  { k: 'Résumé', v: 'Download PDF', href: profile.resume, dl: true },
+];
+---
+<Base title="Contact" section="Contact">
+  <section class="wrap" style="padding-top:96px">
+    <div class="label reveal">Contact · {profile.location}</div>
+    <h1 class="reveal" data-delay="60" style="font-size:clamp(44px,7vw,80px);line-height:1;letter-spacing:-0.045em;margin:20px 0 20px">Let's build something <span class="accent">useful.</span></h1>
+    <p class="lead muted reveal" data-delay="120">Open to AI engineering roles and conversations about agentic AI, enterprise automation and LLM evaluation. The fastest way to reach me is email.</p>
+    <div class="rows" style="margin-top:48px">
+      {items.map((i) => (
+        <a class="row reveal" href={i.href} download={i.dl ? '' : undefined} target={i.href.startsWith('http') ? '_blank' : undefined} rel="noopener" style="grid-template-columns:140px minmax(0,1fr) auto">
+          <span class="when">{i.k.toUpperCase()}</span><span style="font-size:clamp(17px,2.4vw,24px);letter-spacing:-0.02em">{i.v}</span><span class="go">→</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

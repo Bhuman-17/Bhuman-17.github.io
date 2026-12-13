@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import repos from '../data/repos.json';
+import { repoTags, hiddenRepos, profile } from '../data/site.js';
+const list = repos.filter((r) => !hiddenRepos.includes(r.name) && !r.fork)
+  .map((r) => ({ ...r, tag: repoTags[r.name] || 'Personal', updated: new Date(r.pushed_at).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }) }));
+const langs = {};
+list.forEach((r) => { if (r.language) langs[r.language] = (langs[r.language] || 0) + 1; });
+const langList = Object.entries(langs).sort((a, b) => b[1] - a[1]);
+const tags = ['All', ...new Set(list.map((r) => r.tag))];
+const synced = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<Base title="Learning Lab" section="Projects">
+  <PageHead crumbs={[{ label: 'Projects', href: '/projects/' }, { label: 'Learning Lab' }]} label="Learning Lab · synced from GitHub" title="Every repository, from coursework to capstone." lead="My learning journey in code: NIIT coursework, experiments, personal projects and capstones. Updated automatically from GitHub every day." />
+  <section class="wrap" style="margin-top:48px">
+    <div class="stats">
+      <div class="stat reveal"><b>{list.length}</b><span>public repositories</span></div>
+      <div class="stat reveal" data-delay="70"><b>{langList.length}</b><span>languages</span></div>
+      <div class="stat reveal" data-delay="140"><b>{list.filter((r) => r.tag === 'Capstone').length}</b><span>capstone projects</span></div>
+      <div class="stat reveal" data-delay="210"><b style="font-size:22px;padding-top:12px">{synced}</b><span>last synced</span></div>
+    </div>
+  </section>
+  <section class="wrap section" style="padding-top:56px">
+    <div class="label" style="margin-bottom:14px">Languages</div>
+    <div class="langbar reveal">
+      {langList.map(([l, n]) => <span style={`flex:${n}`} title={`${l}: ${n}`}></span>)}
+    </div>
+    <div class="chips" style="margin-top:12px">{langList.map(([l, n]) => <span class="chip">{l} · {n}</span>)}</div>
+  </section>
+  <section class="wrap section" style="padding-top:56px">
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center">
+      <div class="tabs">{tags.map((t, i) => <button class={`tab ${i === 0 ? 'on' : ''}`} data-tag={t}>{t}</button>)}</div>
+      <input id="rq" type="search" class="search" placeholder="Search repositories..." aria-label="Search repositories" />
+    </div>
+    <div class="rows" style="margin-top:24px" id="repos">
+      {list.map((r) => (
+        <a class="row" href={r.html_url} target="_blank" rel="noopener" data-tag={r.tag} data-text={`${r.name} ${r.description} ${r.language}`.toLowerCase()} style="grid-template-columns:110px minmax(0,1fr) auto">
+          <span class="when">{r.updated}</span>
+          <span><strong style="font-weight:600">{r.name}</strong> <span class="pill" style="margin-left:6px">{r.tag}</span><br /><span class="muted" style="font-size:14px">{r.description}</span>{r.language && <span class="mono muted" style="font-size:12px"> · {r.language}</span>}</span>
+          <span class="go">↗</span>
+        </a>
+      ))}
+    </div>
+    <div class="links"><a class="ulink accent" href={profile.github} target="_blank" rel="noopener">See everything on GitHub ↗</a></div>
+  </section>
+</Base>
+<style>
+  .langbar { display: flex; height: 10px; border-radius: 99px; overflow: hidden; gap: 2px; }
+  .langbar span:nth-child(1) { background: var(--accent); } .langbar span:nth-child(2) { background: var(--ink); }
+  .langbar span:nth-child(3) { background: var(--muted); } .langbar span:nth-child(n+4) { background: var(--line); }
+  .search { min-height: 44px; min-width: min(100%, 300px); padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); font: 14px var(--sans); }
+</style>
+<script is:inline>
+  (() => {
+    let tag = 'All'; const q = document.getElementById('rq'), rows = [...document.querySelectorAll('#repos .row')];
+    const apply = () => { const t = q.value.toLowerCase(); rows.forEach((r) => { r.style.display = (tag === 'All' || r.dataset.tag === tag) && r.dataset.text.includes(t) ? '' : 'none'; }); };
+    document.querySelectorAll('[data-tag].tab').forEach((b) => b.addEventListener('click', () => { document.querySelectorAll('.tab').forEach((x) => x.classList.remove('on')); b.classList.add('on'); tag = b.dataset.tag; apply(); }));
+    q.addEventListener('input', apply);
+  })();
+</script>

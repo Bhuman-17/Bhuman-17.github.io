@@ -290,3 +290,31 @@ html.booting .site-header .bwchip { opacity: 0; }
 .boot-chip .core { fill: #7F9CF0; transform-box: fill-box; transform-origin: center; transform: scale(0); }
 .boot-chip .sig { fill: #7F9CF0; opacity: 0; }
 .boot-skip { position: absolute; bottom: 28px; left: 0; right: 0; text-align: center; font: 11px 'Geist Mono', ui-monospace, monospace; letter-spacing: .06em; color: #5a5a54; }
+
+/* LinkedIn profile card (contact page) */
+.licard { --li: #0A66C2; position: relative; display: block; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card);
+  color: var(--ink); text-decoration: none; transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease); }
+[data-theme='dark'] .licard { --li: #71B7FB; }
+.licard:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--li) 55%, var(--line)); box-shadow: 0 18px 40px -24px rgba(10, 102, 194, .45); }
+.licard-cover { height: 96px; background: radial-gradient(120% 140% at 85% 0%, rgba(47,91,211,.55), transparent 60%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='96'%3E%3Cg fill='none' stroke='%237F9CF0' stroke-opacity='.22' stroke-width='1'%3E%3Cpath d='M0 30h34l10 10h30l8-8h38M0 70h20l10-10h40l12 12h38M60 0v18l8 8M96 96V78l-8-8'/%3E%3C/g%3E%3Cg fill='%237F9CF0' fill-opacity='.5'%3E%3Ccircle cx='82' cy='32' r='2'/%3E%3Ccircle cx='70' cy='60' r='2'/%3E%3Ccircle cx='68' cy='26' r='2'/%3E%3Ccircle cx='88' cy='70' r='2'/%3E%3C/g%3E%3C/svg%3E") 0 0/120px 96px, #121211; }
+.licard-in { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; border-radius: 7px; background: var(--li); color: #fff; display: grid; place-items: center; }
+[data-theme='dark'] .licard-in { color: #0d1117; }
+.licard-body { padding: 0 22px 22px; }
+.licard-avatar { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; object-position: center 18%; margin-top: -52px; border: 4px solid var(--card); display: block; background: var(--soft); }
+.licard-open { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; font: 11.5px var(--mono); letter-spacing: .02em; color: var(--muted); }
+.licard-open i { width: 7px; height: 7px; border-radius: 50%; background: #3FB950; box-shadow: 0 0 0 3px rgba(63,185,80,.18); animation: chip-pulse 2s var(--ease) infinite; }
+.licard h3 { font-size: 24px; letter-spacing: -.02em; margin: 8px 0 6px; }
+.licard-headline { font-size: 14.5px; line-height: 1.5; margin: 0; }
+.licard-loc { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+.licard-orgs { list-style: none; padding: 14px 0 0; margin: 14px 0 0; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+.licard-orgs li { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 500; }
+.licard-orgs img, .licard-edu { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--line); background: #fff; object-fit: contain; padding: 3px; flex: none; }
+.licard-edu { display: grid; place-items: center; padding: 0; font: 600 10px var(--mono); color: #1f3b70; }
+.licard-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 18px; }
+.licard-btn { background: var(--li); color: #fff; border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 500; transition: filter .2s; }
+[data-theme='dark'] .licard-btn { color: #0d1117; }
+.licard:hover .licard-btn { filter: brightness(1.08); }
+.licard-url { font: 12px var(--mono); color: var(--muted); }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; align-items: start; margin-top: 48px; }
+.contact-grid .licard { position: sticky; top: 96px; }
+@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } .contact-grid .licard { position: static; max-width: 440px; } }

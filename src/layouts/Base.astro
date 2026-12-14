@@ -29,7 +29,21 @@ const bootLog = [['bw.os', 'v2026.12'], ['loading agents', 'ok'], ['loading mode
   <meta name="description" content={description} />
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={description} />
-  <meta property="og:image" content="https://bhuman-17.github.io/img/portrait.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bhuman Wadekar" />
+  <meta property="og:url" content={new URL(Astro.url.pathname, 'https://bhuman-17.github.io').href} />
+  <link rel="canonical" href={new URL(Astro.url.pathname, 'https://bhuman-17.github.io').href} />
+  <meta property="og:image" content="https://bhuman-17.github.io/img/og-card.jpg" />
+  <meta property="og:image:secure_url" content="https://bhuman-17.github.io/img/og-card.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta property="og:image:alt" content="Bhuman Wadekar, AI Engineer at Mercedes-Benz India" />
+  <meta name="author" content="Bhuman Wadekar" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content="https://bhuman-17.github.io/img/og-card.jpg" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

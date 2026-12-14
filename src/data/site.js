@@ -34,7 +34,7 @@ export const nav = [
 
 export const stats = [
   { n: '17', l: 'AI agent & automation initiatives' },
-  { n: '7', l: 'departments served' },
+  { n: '7', l: 'functional areas served' },
   { n: '25+', l: 'agents across two live apps' },
   { n: '9.11', l: 'engineering CGPA' },
 ];
@@ -96,7 +96,7 @@ export const experience = [
     whenShort: '2026 - now',
     where: 'Pune · Hybrid',
     logo: '/logos/mercedes-star.png',
-    summary: 'Bringing AI agents, intelligent automation and ML forecasting into the daily work of seven departments.',
+    summary: 'Bringing AI agents, intelligent automation and ML forecasting into the daily work of seven functional areas.',
   },
   {
     slug: 'eclerx', cover: '/img/cover-eclerx.jpg',
@@ -251,7 +251,7 @@ export const projects = [
     tagline: 'Mercedes-Benz India.',
     desc: 'Invoice validation, policy and compliance agents, incentive automations, digital apps and ML forecasting, each shown as its own conceptual workflow.',
     stack: ['Copilot Studio', 'Power Automate', 'Azure Databricks', 'SharePoint'],
-    spec: { Projects: '16 across 4 categories', Departments: '7' },
+    spec: { Projects: '16 across 4 categories', 'Functional areas': '7' },
     links: { case: '/experience/mercedes-benz/#projects' },
   },
 ];
@@ -264,6 +264,8 @@ export const categories = [
 ];
 
 export const credentials = [
+  { title: 'AI White Belt Tech', org: 'Mercedes-Benz Learning · Mercedes-Benz Group AG', year: '2026', detail: 'Security and governance, LLMs and prompting, agentic AI for software development, AI tools for software teams', image: '/img/cert-mb-ai-white-belt-tech.jpg' },
+  { title: 'AI White Belt Basic', org: 'Mercedes-Benz Learning · Mercedes-Benz Group AG', year: '2026', detail: 'AI workplace tools, LLM fundamentals and prompting, introduction to agentic AI, AI security and governance', image: '/img/cert-mb-ai-white-belt-basic.jpg' },
   { title: 'Building Agentic AI Systems', org: 'NIIT', year: '2026', detail: '300 hours · grade: Excellent · Certificate No. 25AAST00100220', image: '/img/cert-niit-agentic-ai.jpg' },
   { title: 'Skill of the Year 2025 on Generative AI', org: 'Technical University of Munich × eClerx', year: '2025', detail: 'Certificate No. 25.EE1161-251583', image: '/img/cert-tum-genai.jpg' },
   { title: 'Machine Learning with Python', org: 'IBM', year: '2025', detail: 'Credential ID ML0101EN', image: '/img/cert-ibm-ml.jpg' },

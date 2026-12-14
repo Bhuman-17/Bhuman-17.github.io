@@ -42,7 +42,14 @@ const paletteItems = [
   {watermark && <img class="watermark" src={watermark} alt="" aria-hidden="true" />}
   <header class="site-header">
     <div class="wrap">
-      <a href="/" class="brand" aria-label="Home">BW<span>.</span></a>
+      <a href="/" class="brand" aria-label="Bhuman Wadekar, home">
+        <svg class="bwchip" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+          <g class="pins"><path d="M22 3V9M32 3V9M42 3V9M22 55V61M32 55V61M42 55V61M3 22H9M3 32H9M3 42H9M55 22H61M55 32H61M55 42H61"/></g>
+          <rect class="die" x="9" y="9" width="46" height="46" rx="9"/>
+          <g class="glyph"><path d="M16 22v20h6a5 5 0 0 0 0-10h-6m0 0h5.5a5 5 0 0 0 0-10h-5.5"/><path d="M31 22l3.2 20 3.8-13 3.8 13 3.2-20"/></g>
+          <circle class="core" cx="49" cy="41" r="2.6"/>
+        </svg>
+      </a>
       <nav class="nav" id="nav" aria-label="Main">
         {nav.map((n) => (
           <a href={n.href} class="ulink" aria-current={section === n.label ? 'page' : undefined}>{n.label}</a>

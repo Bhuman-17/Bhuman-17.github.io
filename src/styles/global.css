@@ -41,8 +41,16 @@ p { margin: 0; }
 .site-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent);
   backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
-.brand { font-weight: 700; font-size: 20px; letter-spacing: -0.03em; }
-.brand span { color: var(--accent); }
+.brand { display: inline-flex; align-items: center; line-height: 0; }
+.bwchip .pins path { stroke: var(--muted); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 6; stroke-dashoffset: 0; transition: stroke .3s var(--ease); }
+.bwchip .die { fill: var(--ink); transition: transform .3s var(--ease); transform-origin: 32px 32px; }
+.bwchip .glyph path { fill: none; stroke: var(--bg); stroke-width: 3.8; stroke-linecap: round; stroke-linejoin: round; }
+.bwchip .core { fill: var(--accent); transform-origin: 49px 41px; }
+.brand:hover .bwchip .pins path { stroke: var(--accent); animation: chip-flow 1s linear infinite; }
+.brand:hover .bwchip .core { animation: chip-pulse 1.2s var(--ease) infinite; }
+@keyframes chip-flow { to { stroke-dashoffset: -12; } }
+@keyframes chip-pulse { 50% { transform: scale(1.5); } }
+@media (prefers-reduced-motion: reduce) { .brand:hover .bwchip * { animation: none !important; } }
 .nav { display: flex; gap: 26px; font-size: 14px; }
 .nav a { color: var(--muted); }
 .nav a[aria-current='page'] { color: var(--ink); }

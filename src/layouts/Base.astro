@@ -15,6 +15,10 @@ const paletteItems = [
   { label: 'GitHub', href: profile.github, kind: 'Link' },
   { label: 'LinkedIn', href: profile.linkedin, kind: 'Link' },
 ];
+
+const bootPins = [[22,3,22,9],[32,3,32,9],[42,3,42,9],[22,61,22,55],[32,61,32,55],[42,61,42,55],[3,22,9,22],[3,32,9,32],[3,42,9,42],[61,22,55,22],[61,32,55,32],[61,42,55,42]]
+  .map(([x1,y1,x2,y2]) => { const dx=(x2-x1)/6, dy=(y2-y1)/6; return { x1, y1, x2, y2, sx: x1-dx*24, sy: y1-dy*24 }; });
+const bootLog = [['bw.os', 'v2026.12'], ['loading agents', 'ok'], ['loading models', 'ok'], ['connecting tools', 'ok'], ['ready', '']];
 ---
 <!doctype html>
 <html lang="en">
@@ -34,9 +38,33 @@ const paletteItems = [
       const t = localStorage.getItem('theme');
       if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.dataset.theme = 'dark';
     } catch (e) {}
+    try {
+      if (!sessionStorage.getItem('bw-boot') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('booting');
+        sessionStorage.setItem('bw-boot', '1');
+      }
+    } catch (e) {}
   </script>
 </head>
 <body>
+  <div id="boot" aria-hidden="true">
+    <div class="boot-stage">
+      <div class="boot-log">
+        {bootLog.map(([a, b]) => <p><span>&rsaquo; {a}</span>{b && <b class={b === 'ok' ? 'ok' : ''}>{b}</b>}</p>)}
+        <div class="boot-bar"><i></i></div>
+      </div>
+      <svg class="boot-chip" viewBox="-24 -24 112 112">
+        <g class="traces">{bootPins.map((p) => <line x1={p.sx} y1={p.sy} x2={p.x1} y2={p.y1} />)}</g>
+        <g class="pins">{bootPins.map((p) => <line x1={p.x1} y1={p.y1} x2={p.x2} y2={p.y2} />)}</g>
+        <rect class="die" x="9" y="9" width="46" height="46" rx="9" />
+        <path class="glyph" pathLength="1" d="M16 22v20h6a5 5 0 0 0 0-10h-6m0 0h5.5a5 5 0 0 0 0-10h-5.5" />
+        <path class="glyph" pathLength="1" d="M31 22l3.2 20 3.8-13 3.8 13 3.2-20" />
+        <circle class="core" cx="49" cy="41" r="2.6" />
+        {bootPins.map((p) => <circle class="sig" cx={p.sx} cy={p.sy} r="1.8" data-dx={p.x2 - p.sx} data-dy={p.y2 - p.sy} />)}
+      </svg>
+    </div>
+    <span class="boot-skip">click or press any key to skip</span>
+  </div>
   {photoUrl && <div class="bgphoto" aria-hidden="true" style={`background-image:url(${photoUrl})`}></div>}
   <div class={`bgfx bg-${bg}`} aria-hidden="true">{bg === 'network' && <canvas id="net"></canvas>}</div>
   {watermark && <img class="watermark" src={watermark} alt="" aria-hidden="true" />}
@@ -178,6 +206,50 @@ const paletteItems = [
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.stat b, [data-count]').forEach((el) => io.observe(el));
       // Spotlight that follows the cursor on cards
       document.querySelectorAll('.card.lift').forEach((c) => c.addEventListener('mousemove', (e) => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
+    })();
+  </script>
+  <script is:inline>
+    (function () {
+      var h = document.documentElement, boot = document.getElementById('boot');
+      if (!h.classList.contains('booting') || !boot) { if (boot) boot.remove(); return; }
+      var q = function (s) { return boot.querySelector(s); }, qa = function (s) { return [].slice.call(boot.querySelectorAll(s)); };
+      var A = function (e, f, o) { o = o || {}; o.fill = 'forwards'; o.easing = o.easing || 'ease-out'; return e && e.animate ? e.animate(f, o) : null; };
+      var done = false, timers = [];
+      function finish() {
+        if (done) return; done = true; timers.forEach(clearTimeout);
+        h.classList.remove('booting'); boot.remove();
+        ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) { removeEventListener(ev, finish); });
+      }
+      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) { addEventListener(ev, finish, { passive: true }); });
+      var at = function (t, fn) { timers.push(setTimeout(fn, t)); };
+      // 1. boot log
+      qa('.boot-log p').forEach(function (p, i) { A(p, [{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 160, delay: i * 140 }); });
+      A(q('.boot-bar i'), [{ width: '0%' }, { width: '100%' }], { duration: 760, easing: 'linear' });
+      A(q('.boot-log'), [{ opacity: 1 }, { opacity: 0 }], { duration: 200, delay: 860 });
+      // 2. signals into the chip
+      var chip = q('.boot-chip');
+      A(chip, [{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 880 });
+      qa('.boot-chip .pins line').forEach(function (l) { A(l, [{ stroke: '#2a2a27' }, { stroke: '#8a8a85' }], { duration: 300, delay: 900 }); });
+      A(q('.boot-chip .die'), [{ opacity: 0.3 }, { opacity: 0.3, offset: 0.6 }, { opacity: 1 }], { duration: 750, delay: 900 });
+      qa('.boot-chip .sig').forEach(function (c) {
+        var dx = c.dataset.dx, dy = c.dataset.dy, d = 920 + Math.random() * 260;
+        A(c, [{ opacity: 1, transform: 'translate(0,0)' }, { opacity: 1, transform: 'translate(' + dx + 'px,' + dy + 'px)', offset: 0.88 }, { opacity: 0, transform: 'translate(' + dx + 'px,' + dy + 'px)' }], { duration: 380, delay: d, easing: 'ease-in' });
+      });
+      qa('.boot-chip .glyph').forEach(function (g, i) { A(g, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 380, delay: 1560 + i * 110 }); });
+      A(q('.boot-chip .core'), [{ transform: 'scale(0)' }, { transform: 'scale(1.9)' }, { transform: 'scale(1)' }], { duration: 320, delay: 2020 });
+      A(q('.boot-chip .traces'), [{ opacity: 1 }, { opacity: 0 }], { duration: 250, delay: 2150 });
+      // 3. dock into the header logo
+      at(2300, function () {
+        var t = document.querySelector('.site-header .bwchip');
+        if (!t) return finish();
+        var r = t.getBoundingClientRect(), c = chip.getBoundingClientRect();
+        var inner = c.width * 64 / 112, s = r.width / inner;
+        var dx = (r.left + r.width / 2) - (c.left + c.width / 2), dy = (r.top + r.height / 2) - (c.top + c.height / 2);
+        A(chip, [{ transform: 'none' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')' }], { duration: 560, easing: 'cubic-bezier(.65,0,.25,1)' });
+        A(boot, [{ backgroundColor: 'rgba(18,18,17,1)' }, { backgroundColor: 'rgba(18,18,17,0)' }], { duration: 480, delay: 120 });
+        A(q('.boot-skip'), [{ opacity: 1 }, { opacity: 0 }], { duration: 150 });
+      });
+      at(2900, finish);
     })();
   </script>
 </body>
